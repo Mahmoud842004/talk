@@ -1,21 +1,30 @@
 import 'package:flutter/material.dart';
-import 'package:talk/screens/loginscreen/loginimage.dart';
+import 'package:talk/screens/loginscreen/appname.dart';
+import 'package:talk/screens/loginscreen/loginbutton.dart';
+import 'package:talk/screens/loginscreen/logintextfield.dart';
+import 'package:talk/screens/loginscreen/loginwallpaper.dart';
 import 'package:talk/services/adaptive/adaptivescafold.dart';
 
 class LoginScreen extends StatelessWidget {
-  const LoginScreen({Key? key}) : super(key: key);
+  LoginScreen({Key? key}) : super(key: key);
+
+  final controller = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     return AdaptiveScafold(
       color: Colors.white,
       child: SafeArea(
-        child: Column(
-          children: const [
-            LoginImage(),
+          child: SingleChildScrollView(
+        child: Stack(
+          children: [
+            const LoginWallpaper(),
+            const AppName(),
+            LoginTextField(controller: controller),
+            LoginButton(controller: controller),
           ],
         ),
-      ),
+      )),
     );
   }
 }

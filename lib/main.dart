@@ -1,12 +1,16 @@
 import 'dart:io';
+import 'package:country_codes/country_codes.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:talk/screens/mainscreen.dart';
+import 'package:talk/services/auth.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  await CountryCodes.init();
   ErrorWidget.builder = (details) {
     return Material(
       child: Container(
@@ -17,7 +21,9 @@ void main() async {
       ),
     );
   };
-  runApp(const MyApp());
+  runApp(
+    const MyApp(),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -25,14 +31,22 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (Platform.isAndroid) {
-      return const MaterialApp(
-        home: MainScreen(),
-      );
-    } else {
-      return const CupertinoApp(
-        home: MainScreen(),
-      );
-    }
+    return MultiProvider(
+      providers: [
+        StreamProvider(
+          create: (context) {
+            return AppAuth().userstream;
+          },
+          initialData: null,
+        )
+      ],
+      child: Platform.isAndroid == true
+          ? const MaterialApp(
+              home: MainScreen(),
+            )
+          : const CupertinoApp(
+              home: MainScreen(),
+            ),
+    );
   }
 }

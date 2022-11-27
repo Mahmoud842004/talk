@@ -1,17 +1,15 @@
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
 
-class LoginImage extends StatelessWidget {
-  const LoginImage({Key? key}) : super(key: key);
-
+class AppName extends StatelessWidget {
+  const AppName({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
-    return Padding(
-      padding: EdgeInsets.only(
-        top: size.height * 0.1,
-        left: size.width * 0.1,
-      ),
+    return Positioned(
+      left: size.width * 0.1,
+      right: size.width * 0.1,
+      top: size.height * 0.1,
       child: Row(
         children: [
           const Text(
@@ -26,7 +24,7 @@ class LoginImage extends StatelessWidget {
               TyperAnimatedText(
                 'alk',
                 speed: const Duration(
-                  milliseconds: 500,
+                  milliseconds: 300,
                 ),
                 textStyle: const TextStyle(
                   fontSize: 80,

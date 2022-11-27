@@ -1,4 +1,7 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:talk/screens/homescreen.dart';
 import 'package:talk/screens/loginscreen/loginscreen.dart';
 
 class MainScreen extends StatelessWidget {
@@ -6,6 +9,11 @@ class MainScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const LoginScreen();
+    var user = Provider.of<User?>(context);
+    if (user == null) {
+      return LoginScreen();
+    } else {
+      return const HomeScreen();
+    }
   }
 }
