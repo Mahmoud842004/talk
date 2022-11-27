@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:talk/screens/loginscreen.dart';
+import 'package:talk/screens/loginscreen/loginscreen.dart';
 
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key});

@@ -1,0 +1,24 @@
+import 'dart:io';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+class AdaptiveScafold extends StatelessWidget {
+  final Widget child;
+  final Color? color;
+  const AdaptiveScafold({super.key, required this.child, this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    if (Platform.isAndroid) {
+      return Scaffold(
+        body: child,
+        backgroundColor: color,
+      );
+    } else {
+      return CupertinoPageScaffold(
+        backgroundColor: color,
+        child: child,
+      );
+    }
+  }
+}
