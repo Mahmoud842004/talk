@@ -13,15 +13,17 @@ class LoginButton extends StatelessWidget {
     var width = MediaQuery.of(context).size.width;
     var height = MediaQuery.of(context).size.height;
     return Positioned(
-      left: width * 0.3,
-      right: width * 0.3,
+      left: width * 0.2,
+      right: width * 0.2,
       bottom: height * 0.2,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(100),
+        borderRadius: const BorderRadius.all(
+          Radius.circular(20),
+        ),
         child: Adaptivebutton(
           onPressed: () async {
-            String phonenumber = '$code${controller.text}';
-            await AppAuth().signinwithphone(phonenumber);
+            String phonenumber = '+20${controller.text}';
+            await AppAuth().signinwithphone(phonenumber,context);
           },
           color: Colors.green,
           child: const Text(

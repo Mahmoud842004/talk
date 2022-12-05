@@ -10,6 +10,7 @@ class MainScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var user = Provider.of<User?>(context);
+    print('main screen');
     if (user == null) {
       return LoginScreen();
     } else {

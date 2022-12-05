@@ -1,25 +1,41 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:talk/screens/loginscreen/otpdialog.dart';
 
 class AppAuth {
   FirebaseAuth auth = FirebaseAuth.instance;
 
   Stream get userstream {
-    return auth.userChanges();
+    return auth.authStateChanges();
   }
 
-  Future signinwithphone(String phonenumber) async {
-    await auth.verifyPhoneNumber(
+  Future signinwithphone(String phonenumber, BuildContext context) async {
+    await FirebaseAuth.instance.verifyPhoneNumber(
       phoneNumber: phonenumber,
-      verificationCompleted: (c) {
-        print('completed');
+      verificationCompleted: (PhoneAuthCredential credential) async {
+        await auth.signInWithCredential(credential);
       },
-      verificationFailed: (e) {},
-      codeSent: (s, i) {
-        print('code sent');
+      verificationFailed: (FirebaseAuthException e) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              e.message.toString(),
+              style: const TextStyle(color: Colors.green),
+            ),
+          ),
+        );
       },
-      codeAutoRetrievalTimeout: (e) {
-        print('code resent');
+      codeSent: (String verificationId, int? resendToken) {
+        showBottomSheet(
+          context: context,
+          builder: (context) {
+            return OtpDialog(
+              verificationId: verificationId,
+            );
+          },
+        );
       },
+      codeAutoRetrievalTimeout: (String verificationId) {},
     );
   }
 }
