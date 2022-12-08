@@ -17,10 +17,11 @@ class _OtpDialogState extends State<OtpDialog> {
   String? _code;
   @override
   Widget build(BuildContext context) {
+    print('fix issue after typing an wrong sms code');
     var height = MediaQuery.of(context).size.height;
     return Material(
       child: Container(
-        height: height * 0.3,
+        height: height * 0.2,
         alignment: Alignment.center,
         decoration: const BoxDecoration(
           color: Colors.white,
@@ -48,12 +49,23 @@ class _OtpDialogState extends State<OtpDialog> {
                 ),
               ),
               onCompleted: (String value) async {
-                PhoneAuthCredential credential = PhoneAuthProvider.credential(
-                  verificationId: widget.verificationId,
-                  smsCode: value,
-                );
-                Navigator.pop(context);
-                await auth.signInWithCredential(credential);
+                try {
+                  PhoneAuthCredential credential = PhoneAuthProvider.credential(
+                    verificationId: widget.verificationId,
+                    smsCode: value,
+                  );
+                  Navigator.pop(context);
+                  await auth.signInWithCredential(credential);
+                } catch (e) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        e.toString(),
+                        style: const TextStyle(color: Colors.green),
+                      ),
+                    ),
+                  );
+                }
               },
               onEditing: (bool value) {
                 setState(() {

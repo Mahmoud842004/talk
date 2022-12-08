@@ -5,8 +5,8 @@ import 'package:talk/screens/loginscreen/otpdialog.dart';
 class AppAuth {
   FirebaseAuth auth = FirebaseAuth.instance;
 
-  Stream get userstream {
-    return auth.authStateChanges();
+  Stream<User?> get userstream {
+    return auth.userChanges();
   }
 
   Future signinwithphone(String phonenumber, BuildContext context) async {
@@ -37,5 +37,9 @@ class AppAuth {
       },
       codeAutoRetrievalTimeout: (String verificationId) {},
     );
+  }
+
+  Future logout() async {
+    await auth.signOut();
   }
 }

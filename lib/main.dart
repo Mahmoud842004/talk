@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:country_codes/country_codes.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -33,10 +34,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        StreamProvider(
-          create: (context) {
-            return AppAuth().userstream;
-          },
+        StreamProvider<User?>.value(
+          value: AppAuth().userstream,
           initialData: null,
         )
       ],

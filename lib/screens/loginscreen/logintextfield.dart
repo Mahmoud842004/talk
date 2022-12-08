@@ -22,6 +22,7 @@ class _LoginTextFieldState extends State<LoginTextField> {
       right: width * 0.1,
       bottom: height * 0.45,
       child: TextFormField(
+        
         keyboardType: TextInputType.number,
         onTap: () {
           setState(() {

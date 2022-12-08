@@ -23,7 +23,7 @@ class LoginButton extends StatelessWidget {
         child: Adaptivebutton(
           onPressed: () async {
             String phonenumber = '+20${controller.text}';
-            await AppAuth().signinwithphone(phonenumber,context);
+            await AppAuth().signinwithphone(phonenumber, context);
           },
           color: Colors.green,
           child: const Text(
