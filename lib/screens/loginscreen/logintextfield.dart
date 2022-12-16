@@ -1,5 +1,6 @@
 import 'package:country_codes/country_codes.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class LoginTextField extends StatefulWidget {
   const LoginTextField({super.key, required this.controller});
@@ -22,7 +23,6 @@ class _LoginTextFieldState extends State<LoginTextField> {
       right: width * 0.1,
       bottom: height * 0.45,
       child: TextFormField(
-        
         keyboardType: TextInputType.number,
         onTap: () {
           setState(() {
@@ -52,10 +52,8 @@ class _LoginTextFieldState extends State<LoginTextField> {
             ),
           ),
           hintText: 'phone number',
-          hintStyle: TextStyle(
-            fontSize: 15,
-            color: focused ? Colors.green : Colors.black,
-          ),
+          hintStyle:
+              GoogleFonts.merriweather(fontSize: 15, color: Colors.green),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(30),
             borderSide: const BorderSide(

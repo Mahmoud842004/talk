@@ -1,5 +1,6 @@
 import 'package:country_codes/country_codes.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:talk/services/adaptive/adaptivebutton.dart';
 import 'package:talk/services/auth.dart';
 
@@ -26,11 +27,11 @@ class LoginButton extends StatelessWidget {
             await AppAuth().signinwithphone(phonenumber, context);
           },
           color: Colors.green,
-          child: const Text(
+          child: Text(
             'Login',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 15,
+            style: GoogleFonts.merriweather(
+              fontSize: 20,
               color: Colors.black,
             ),
           ),

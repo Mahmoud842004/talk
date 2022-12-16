@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_verification_code/flutter_verification_code.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class OtpDialog extends StatefulWidget {
   final String verificationId;
@@ -17,7 +18,6 @@ class _OtpDialogState extends State<OtpDialog> {
   String? _code;
   @override
   Widget build(BuildContext context) {
-    print('fix issue after typing an wrong sms code');
     var height = MediaQuery.of(context).size.height;
     return Material(
       child: Container(
@@ -37,14 +37,14 @@ class _OtpDialogState extends State<OtpDialog> {
               underlineColor: Colors.green,
               length: 6,
               cursorColor: Colors.green,
-              clearAll: const Padding(
-                padding: EdgeInsets.all(8.0),
+              clearAll: Padding(
+                padding: const EdgeInsets.all(8.0),
                 child: Text(
                   'clear all',
-                  style: TextStyle(
-                    fontSize: 14.0,
-                    decoration: TextDecoration.underline,
+                  style: GoogleFonts.merriweather(
+                    fontSize: 15,
                     color: Colors.green,
+                    decoration: TextDecoration.underline,
                   ),
                 ),
               ),

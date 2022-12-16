@@ -1,5 +1,6 @@
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class AppName extends StatelessWidget {
   const AppName({Key? key}) : super(key: key);
@@ -12,12 +13,10 @@ class AppName extends StatelessWidget {
       top: size.height * 0.1,
       child: Row(
         children: [
-          const Text(
+          Text(
             'T',
-            style: TextStyle(
-              color: Colors.green,
-              fontSize: 80,
-            ),
+            style:
+                GoogleFonts.merriweather(fontSize: 80, color: Colors.green),
           ),
           AnimatedTextKit(
             animatedTexts: [
@@ -26,8 +25,9 @@ class AppName extends StatelessWidget {
                 speed: const Duration(
                   milliseconds: 300,
                 ),
-                textStyle: const TextStyle(
+                textStyle: GoogleFonts.merriweather(
                   fontSize: 80,
+                  color: Colors.green,
                 ),
               ),
             ],
