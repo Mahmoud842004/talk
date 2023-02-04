@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 class AdaptiveScafold extends StatelessWidget {
   final Widget child;
   final Color? color;
-  const AdaptiveScafold({super.key, required this.child, this.color});
+  final Widget? navigationbar;
+  const AdaptiveScafold(
+      {super.key, required this.child, this.color, this.navigationbar});
 
   @override
   Widget build(BuildContext context) {

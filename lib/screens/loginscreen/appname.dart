@@ -15,8 +15,7 @@ class AppName extends StatelessWidget {
         children: [
           Text(
             'T',
-            style:
-                GoogleFonts.merriweather(fontSize: 80, color: Colors.green),
+            style: GoogleFonts.merriweather(fontSize: 80, color: Colors.black),
           ),
           AnimatedTextKit(
             animatedTexts: [
