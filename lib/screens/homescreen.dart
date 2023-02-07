@@ -17,7 +17,7 @@ class HomeScreen extends StatelessWidget {
         width: width,
         child: GestureDetector(
           onTap: () async {
-            await AppAuth().logout();
+            await AppAuth().logout(context: context);
           },
           child: const Text(
             'home screen',

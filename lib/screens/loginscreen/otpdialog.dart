@@ -2,10 +2,17 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_verification_code/flutter_verification_code.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:talk/services/adaptive/error.dart';
+import 'package:talk/services/firestore.dart';
 
 class OtpDialog extends StatefulWidget {
   final String verificationId;
-  const OtpDialog({super.key, required this.verificationId});
+  final String phonenumber;
+  const OtpDialog({
+    super.key,
+    required this.verificationId,
+    required this.phonenumber,
+  });
 
   @override
   // ignore: library_private_types_in_public_api
@@ -13,9 +20,9 @@ class OtpDialog extends StatefulWidget {
 }
 
 class _OtpDialogState extends State<OtpDialog> {
-  final FirebaseAuth auth = FirebaseAuth.instance;
   bool _onEditing = true;
   String? _code;
+
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
@@ -48,25 +55,12 @@ class _OtpDialogState extends State<OtpDialog> {
                   ),
                 ),
               ),
-              onCompleted: (String value) async {
-                try {
-                  PhoneAuthCredential credential = PhoneAuthProvider.credential(
-                    verificationId: widget.verificationId,
-                    smsCode: value,
-                  );
-                  Navigator.pop(context);
-                  await auth.signInWithCredential(credential);
-                } catch (e) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        e.toString(),
-                        style: const TextStyle(color: Colors.green),
-                      ),
-                    ),
-                  );
-                }
-              },
+              onCompleted: (value) => onCompleted(
+                value: value,
+                phonenumber: widget.phonenumber,
+                context: context,
+                verificationId: widget.verificationId,
+              ),
               onEditing: (bool value) {
                 setState(() {
                   _onEditing = value;
@@ -85,6 +79,37 @@ class _OtpDialogState extends State<OtpDialog> {
           ],
         ),
       ),
+    );
+  }
+}
+
+void onCompleted({
+  required String value,
+  required String phonenumber,
+  required BuildContext context,
+  required String verificationId,
+}) async {
+  final FirebaseAuth auth = FirebaseAuth.instance;
+  var newphonenumber = phonenumber;
+  try {
+    PhoneAuthCredential credential = PhoneAuthProvider.credential(
+      verificationId: verificationId,
+      smsCode: value,
+    );
+    Navigator.pop(context);
+    // error
+    auth.signInWithCredential(credential).then(
+      (usercredential) {
+        Firestore().adduser(
+          phonenumber: newphonenumber,
+          id: usercredential.user!.uid,
+        );
+      },
+    );
+  } catch (e) {
+    showerror(
+      errormessage: e.toString(),
+      context: context,
     );
   }
 }
