@@ -1,7 +1,7 @@
 import 'package:country_codes/country_codes.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:talk/services/adaptive/adaptivebutton.dart';
+import 'package:talk/services/adaptive and responsive/adaptivebutton.dart';
 import 'package:talk/services/auth.dart';
 
 class LoginButton extends StatelessWidget {
@@ -11,12 +11,11 @@ class LoginButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var width = MediaQuery.of(context).size.width;
-    var height = MediaQuery.of(context).size.height;
+    var size = MediaQuery.of(context).size;
     return Positioned(
-      left: width * 0.2,
-      right: width * 0.2,
-      bottom: height * 0.2,
+      left: size.width * 0.2,
+      right: size.width * 0.2,
+      bottom: size.height * 0.2,
       child: ClipRRect(
         borderRadius: const BorderRadius.all(
           Radius.circular(20),

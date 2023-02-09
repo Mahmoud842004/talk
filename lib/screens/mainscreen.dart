@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:talk/screens/homescreen.dart';
+import 'package:talk/screens/homescreen/homescreen.dart';
 import 'package:talk/screens/loginscreen/loginscreen.dart';
 
 class MainScreen extends StatelessWidget {

@@ -2,7 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_verification_code/flutter_verification_code.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:talk/services/adaptive/error.dart';
+import 'package:talk/services/adaptive and responsive/error.dart';
 import 'package:talk/services/firestore.dart';
 
 class OtpDialog extends StatefulWidget {

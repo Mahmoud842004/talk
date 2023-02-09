@@ -3,7 +3,7 @@ import 'package:talk/screens/loginscreen/appname.dart';
 import 'package:talk/screens/loginscreen/loginbutton.dart';
 import 'package:talk/screens/loginscreen/logintextfield.dart';
 import 'package:talk/screens/loginscreen/loginwallpaper.dart';
-import 'package:talk/services/adaptive/adaptivescafold.dart';
+import 'package:talk/services/adaptive and responsive/adaptivescafold.dart';
 
 class LoginScreen extends StatelessWidget {
   LoginScreen({Key? key}) : super(key: key);

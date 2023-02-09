@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:talk/screens/loginscreen/otpdialog.dart';
-import 'package:talk/services/adaptive/error.dart';
+import 'package:talk/services/adaptive and responsive/error.dart';
 import 'package:talk/services/firestore.dart';
 
 class AppAuth {
