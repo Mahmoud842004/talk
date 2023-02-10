@@ -1,12 +1,13 @@
 class Users {
-  final String? id;
+  final String id;
+  final String phonenumber;
+  final String caption;
   final String? name;
   final String? photourl;
-  final String? caption;
-  final String? phonenumber;
+
   final bool? isonline;
- 
-  factory Users.fromMap({required  map,required String id}) {
+
+  factory Users.fromMap({required map, required String id}) {
     return Users(
       id: id,
       name: map!['name'],

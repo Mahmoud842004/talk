@@ -1,0 +1,33 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:talk/models/users.dart';
+import 'package:talk/screens/homescreen/maintext.dart';
+import 'package:talk/screens/homescreen/settingspage/userdatatile.dart';
+
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    var size = MediaQuery.of(context).size;
+    var userprovider = Provider.of<Users?>(context);
+    return Container(
+      color: Colors.white,
+      width: size.width,
+      height: size.height,
+      padding: EdgeInsets.only(
+        left: size.width * 0.05,
+        top: size.height * 0.05,
+      ),
+      child: Column(
+        children: [
+          MainText(
+            text: 'Settings',
+            size: size,
+          ),
+        UserDataTile(userprovider: userprovider),
+        ],
+      ),
+    );
+  }
+}
