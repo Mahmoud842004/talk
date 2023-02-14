@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:talk/models/users.dart';
+import 'package:talk/screens/homescreen/settingspage/cameradialog.dart';
 
 class UserDataTile extends StatelessWidget {
-  const UserDataTile({Key? key, required this.userprovider}) : super(key: key);
+  const UserDataTile({Key? key, required this.userprovider, required this.size})
+      : super(key: key);
   final Users? userprovider;
+  final Size size;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +33,20 @@ class UserDataTile extends StatelessWidget {
         ),
       ),
       leading: InkWell(
-        // adding photo or show the current photo
+        onTap: () {
+          if (usercondition) {
+            showDialog(
+              context: context,
+              builder: (context) {
+                return CameraDialog(
+                  userprovider: userprovider!,
+                  size: size,
+                  userconditionphoto: userconditionphoto,
+                );
+              },
+            );
+          }
+        },
         child: CircleAvatar(
           radius: 35,
           backgroundColor: userconditionphoto ? null : Colors.grey[400],

@@ -22,13 +22,9 @@ class AppAuth {
         );
       },
       verificationFailed: (FirebaseAuthException e) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              e.message.toString(),
-              style: const TextStyle(color: Colors.green),
-            ),
-          ),
+        showerror(
+          errormessage: e.message.toString(),
+          context: context,
         );
       },
       codeSent: (String verificationId, int? resendToken) {

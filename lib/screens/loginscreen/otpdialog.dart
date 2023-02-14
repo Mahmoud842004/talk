@@ -1,3 +1,4 @@
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_verification_code/flutter_verification_code.dart';
@@ -92,20 +93,30 @@ void onCompleted({
   final FirebaseAuth auth = FirebaseAuth.instance;
   var newphonenumber = phonenumber;
   try {
-    PhoneAuthCredential credential = PhoneAuthProvider.credential(
-      verificationId: verificationId,
-      smsCode: value,
-    );
-    Navigator.pop(context);
-    // error
-    auth.signInWithCredential(credential).then(
-      (usercredential) {
-        Firestore().adduser(
-          phonenumber: newphonenumber,
-          id: usercredential.user!.uid,
-        );
-      },
-    );
+    var connectivity = Connectivity().checkConnectivity();
+    // ignore: unrelated_type_equality_checks
+    if (connectivity == ConnectivityResult.wifi ||
+        // ignore: unrelated_type_equality_checks
+        connectivity == ConnectivityResult.mobile) {
+      PhoneAuthCredential credential = PhoneAuthProvider.credential(
+        verificationId: verificationId,
+        smsCode: value,
+      );
+      Navigator.pop(context);
+      auth.signInWithCredential(credential).then(
+        (usercredential) {
+          Firestore().adduser(
+            phonenumber: newphonenumber,
+            id: usercredential.user!.uid,
+          );
+        },
+      );
+    } else {
+      showerror(
+        errormessage: 'There is no internet conneciton',
+        context: context,
+      );
+    }
   } catch (e) {
     showerror(
       errormessage: e.toString(),

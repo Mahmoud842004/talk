@@ -25,7 +25,7 @@ class SettingsPage extends StatelessWidget {
             text: 'Settings',
             size: size,
           ),
-        UserDataTile(userprovider: userprovider),
+        UserDataTile(userprovider: userprovider,size:size),
         ],
       ),
     );

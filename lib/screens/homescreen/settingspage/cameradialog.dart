@@ -1,0 +1,69 @@
+import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:talk/models/users.dart';
+import 'package:talk/services/camera.dart';
+
+class CameraDialog extends StatelessWidget {
+  const CameraDialog({
+    Key? key,
+    required this.size,
+    required this.userconditionphoto,
+    required this.userprovider,
+  }) : super(key: key);
+  final Size size;
+  final bool userconditionphoto;
+  final Users userprovider;
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: size.height * 0.1,
+      alignment: Alignment.center,
+      child: AlertDialog(
+        insetPadding: EdgeInsets.symmetric(
+          vertical: size.height * 0.05,
+        ),
+        content: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            userconditionphoto
+                ? IconButton(
+                    onPressed: () {},
+                    icon: const Icon(
+                      Icons.image,
+                      size: 30,
+                      color: Colors.green,
+                    ),
+                  )
+                : const SizedBox.shrink(),
+            IconButton(
+              onPressed: () async {
+                await Camera().putimage(
+                    userprovider: userprovider,
+                    imagesource: ImageSource.camera,
+                    context: context);
+              },
+              icon: const Icon(
+                Icons.camera,
+                size: 30,
+                color: Colors.green,
+              ),
+            ),
+            IconButton(
+              onPressed: () async {
+                await Camera().putimage(
+                    userprovider: userprovider,
+                    imagesource: ImageSource.gallery,
+                    context: context);
+              },
+              icon: const Icon(
+                Icons.photo_library_rounded,
+                size: 30,
+                color: Colors.green,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
