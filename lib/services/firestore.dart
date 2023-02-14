@@ -1,6 +1,9 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_storage/firebase_storage.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:talk/models/users.dart';
+
+import 'adaptive and responsive/error.dart';
 
 class Firestore {
   CollectionReference users = FirebaseFirestore.instance.collection('users');
@@ -27,12 +30,32 @@ class Firestore {
         );
   }
 
-  Future userimage({required String userid, required String photourl}) async {
-   await users.doc(userid).set(
+  Future userimage({required String userid, required String? photourl}) async {
+    await users.doc(userid).set(
       {'photourl': photourl},
       SetOptions(
         merge: true,
       ),
     );
+  }
+
+  Future deleteimage(
+      {required String userproviderid, required BuildContext context}) async {
+    try {
+      await Firestore().userimage(
+        userid: userproviderid,
+        photourl: null,
+      );
+      await FirebaseStorage.instance
+          .ref()
+          .child('users')
+          .child(userproviderid)
+          .delete();
+    } catch (e) {
+      showerror(
+        errormessage: e.toString(),
+        context: context,
+      );
+    }
   }
 }

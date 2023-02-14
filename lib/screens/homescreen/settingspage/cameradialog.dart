@@ -1,3 +1,5 @@
+import 'dart:io';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:talk/models/users.dart';
@@ -13,6 +15,29 @@ class CameraDialog extends StatelessWidget {
   final Size size;
   final bool userconditionphoto;
   final Users userprovider;
+
+  void showimage(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          content: Container(
+            height: size.height * 0.3,
+            width: size.width * 0.3,
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: NetworkImage(
+                  userprovider.photourl.toString(),
+                ),
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -27,26 +52,39 @@ class CameraDialog extends StatelessWidget {
           children: [
             userconditionphoto
                 ? IconButton(
-                    onPressed: () {},
-                    icon: const Icon(
-                      Icons.image,
-                      size: 30,
-                      color: Colors.green,
-                    ),
+                    onPressed: (() => showimage(context)),
+                    icon: Platform.isAndroid
+                        ? const Icon(
+                            Icons.image,
+                            size: 30,
+                            color: Colors.green,
+                          )
+                        : const Icon(
+                            CupertinoIcons.photo,
+                            size: 30,
+                            color: Colors.green,
+                          ),
                   )
                 : const SizedBox.shrink(),
             IconButton(
               onPressed: () async {
                 await Camera().putimage(
-                    userprovider: userprovider,
-                    imagesource: ImageSource.camera,
-                    context: context);
+                  userprovider: userprovider,
+                  imagesource: ImageSource.camera,
+                  context: context,
+                );
               },
-              icon: const Icon(
-                Icons.camera,
-                size: 30,
-                color: Colors.green,
-              ),
+              icon: Platform.isAndroid
+                  ? const Icon(
+                      Icons.camera,
+                      size: 30,
+                      color: Colors.green,
+                    )
+                  : const Icon(
+                      CupertinoIcons.camera,
+                      size: 30,
+                      color: Colors.green,
+                    ),
             ),
             IconButton(
               onPressed: () async {
@@ -55,11 +93,17 @@ class CameraDialog extends StatelessWidget {
                     imagesource: ImageSource.gallery,
                     context: context);
               },
-              icon: const Icon(
-                Icons.photo_library_rounded,
-                size: 30,
-                color: Colors.green,
-              ),
+              icon: Platform.isAndroid
+                  ? const Icon(
+                      Icons.photo_library_outlined,
+                      size: 30,
+                      color: Colors.green,
+                    )
+                  : const Icon(
+                      CupertinoIcons.photo_fill_on_rectangle_fill,
+                      size: 30,
+                      color: Colors.green,
+                    ),
             ),
           ],
         ),
