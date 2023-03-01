@@ -18,7 +18,10 @@ class Firestore {
       {
         'userid': id,
         'phonenumber': phonenumber,
-        'caption': 'Hello,I love talking'
+        'name': 'Here your name is putted',
+        'caption': 'Hello,I love talking',
+        'showisonline': true,
+        'isonline': true,
       },
       SetOptions(merge: true),
     );

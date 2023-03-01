@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:talk/models/users.dart';
 import 'package:talk/screens/homescreen/maintext.dart';
+import 'package:talk/screens/homescreen/settingspage/updatedatatile.dart';
 import 'package:talk/screens/homescreen/settingspage/userdatatile.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -18,14 +19,15 @@ class SettingsPage extends StatelessWidget {
       padding: EdgeInsets.only(
         left: size.width * 0.05,
         top: size.height * 0.05,
+        right: size.width * 0.05,
       ),
       child: Column(
         children: [
-          MainText(
-            text: 'Settings',
-            size: size,
-          ),
-        UserDataTile(userprovider: userprovider,size:size),
+          MainText(text: 'Settings', size: size),
+          UserDataTile(userprovider: userprovider, size: size),
+          UpdateDataTile.name(userprovider: userprovider,size:size),
+          UpdateDataTile.caption(userprovider: userprovider,size:size),
+          UpdateDataTile.showisonline(userprovider: userprovider,size:size),
         ],
       ),
     );

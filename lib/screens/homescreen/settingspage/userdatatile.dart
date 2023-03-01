@@ -13,8 +13,6 @@ class UserDataTile extends StatelessWidget {
   Widget build(BuildContext context) {
     bool userconditionphoto =
         userprovider == null || userprovider!.photourl == null ? false : true;
-    bool userconditionname =
-        userprovider == null || userprovider!.name == null ? false : true;
     bool usercondition = userprovider == null ? false : true;
     return ListTile(
       contentPadding: EdgeInsets.zero,
@@ -25,7 +23,7 @@ class UserDataTile extends StatelessWidget {
         ),
       ),
       title: Text(
-        userconditionname
+        usercondition
             ? userprovider!.name.toString()
             : 'Here you name is putted',
         style: GoogleFonts.merriweather(
