@@ -1,12 +1,12 @@
 import 'dart:io';
-
 import 'package:card_loading/card_loading.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:talk/models/users.dart';
+import 'package:talk/services/firestore.dart';
 
-class UpdateDataTile extends StatelessWidget {
+class UpdateDataTile extends StatefulWidget {
   const UpdateDataTile.name({
     Key? key,
     this.updatetype = Updatetype.name,
@@ -31,41 +31,109 @@ class UpdateDataTile extends StatelessWidget {
   final Users? userprovider;
   final Updatetype updatetype;
   final Size size;
+
+  @override
+  State<UpdateDataTile> createState() => _UpdateDataTileState();
+}
+
+class _UpdateDataTileState extends State<UpdateDataTile> {
+  TextEditingController? _controller;
+  FocusNode? _focusNode;
+
+  @override
+  void initState() {
+    _controller = TextEditingController();
+    _focusNode = FocusNode();
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _controller!.dispose();
+    super.dispose();
+  }
+
+  Future<void> _updatedata(String newvalue) async {
+    if (widget.updatetype == Updatetype.name) {
+      await Firestore().updatename(
+        context: context,
+        name: newvalue,
+        userid: widget.userprovider!.id,
+      );
+    } else {
+      await Firestore().updatecaption(
+        context: context,
+        caption: newvalue,
+        userid: widget.userprovider!.id,
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     bool isandriod = Platform.isAndroid ? true : false;
-    if (userprovider == null) {
+    if (widget.userprovider == null) {
       return CardLoading(
-        height: size.height * 0.1,
+        height: widget.size.height * 0.1,
         borderRadius: const BorderRadius.all(Radius.circular(10)),
         margin: EdgeInsets.only(
-          bottom: size.height * 0.02,
-          top: size.height * 0.02,
+          bottom: widget.size.height * 0.02,
+          top: widget.size.height * 0.02,
         ),
       );
     } else {
       return ListTile(
         contentPadding: EdgeInsets.zero,
         minVerticalPadding: 0,
-        title: Text(
-          updatetype == Updatetype.name
-              ? userprovider!.name
-              : updatetype == Updatetype.caption
-                  ? userprovider!.caption
-                  : 'Show isonline',
-          style: GoogleFonts.merriweather(
-            color: Colors.black,
-          ),
-        ),
-        trailing: updatetype == Updatetype.showisonline
+        title: widget.updatetype == Updatetype.showisonline
+            ? Text(
+                widget.updatetype == Updatetype.name
+                    ? widget.userprovider!.name
+                    : widget.updatetype == Updatetype.caption
+                        ? widget.userprovider!.caption
+                        : 'Show isonline',
+                style: GoogleFonts.merriweather(
+                  color: Colors.black,
+                ),
+              )
+            : TextField(
+                controller: _controller,
+                focusNode: _focusNode,
+                decoration: InputDecoration(
+                  hintText: widget.updatetype == Updatetype.name
+                      ? 'Update your name'
+                      : 'Update your caption',
+                  hintStyle: GoogleFonts.merriweather(
+                      fontSize: 15, color: Colors.black),
+                  focusedBorder: const UnderlineInputBorder(
+                    borderSide: BorderSide(
+                      color: Colors.green,
+                    ),
+                  ),
+                ),
+                onEditingComplete: () async {
+                  await _updatedata(_controller!.text);
+                  _controller!.clear();
+                  _focusNode!.unfocus();
+                },
+              ),
+        trailing: widget.updatetype == Updatetype.showisonline
             ? Switch.adaptive(
-                value: userprovider!.showisonline,
-                onChanged: (value) {},
+                value: widget.userprovider!.showisonline,
+                onChanged: (value) async {
+                  await Firestore().updateshowisonline(
+                      context: context,
+                      showisonline: value,
+                      userid: widget.userprovider!.id);
+                },
                 focusColor: Colors.green,
+                activeColor: Colors.green,
               )
             : IconButton(
                 icon: Icon(isandriod ? Icons.keyboard : CupertinoIcons.pencil),
-                onPressed: () {},
+                onPressed: () {
+                  _focusNode!.requestFocus();
+                },
                 color: Colors.green,
               ),
       );

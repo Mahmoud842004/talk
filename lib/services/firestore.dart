@@ -16,7 +16,6 @@ class Firestore {
   }) async {
     await users.doc(id).set(
       {
-        'userid': id,
         'phonenumber': phonenumber,
         'name': 'Here your name is putted',
         'caption': 'Hello,I love talking',
@@ -54,6 +53,63 @@ class Firestore {
           .child('users')
           .child(userproviderid)
           .delete();
+    } catch (e) {
+      showerror(
+        errormessage: e.toString(),
+        context: context,
+      );
+    }
+  }
+
+  Future updatename(
+      {required BuildContext context,
+      required String name,
+      required String userid}) async {
+    try {
+      await users.doc(userid).set(
+        {'name': name},
+        SetOptions(
+          merge: true,
+        ),
+      );
+    } catch (e) {
+      showerror(
+        errormessage: e.toString(),
+        context: context,
+      );
+    }
+  }
+
+   Future updatecaption(
+      {required BuildContext context,
+      required String caption,
+      required String userid}) async {
+    try {
+      await users.doc(userid).set(
+        {'caption': caption},
+        SetOptions(
+          merge: true,
+        ),
+      );
+    } catch (e) {
+      showerror(
+        errormessage: e.toString(),
+        context: context,
+      );
+    }
+  }
+
+   Future updateshowisonline(
+      {required BuildContext context,
+      required bool showisonline,
+      required String userid}) async {
+    try {
+      await users.doc(userid).set(
+        {'showisonline': showisonline},
+        SetOptions(
+          merge: true,
+        ),
+      );
     } catch (e) {
       showerror(
         errormessage: e.toString(),

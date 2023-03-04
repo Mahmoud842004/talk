@@ -12,23 +12,28 @@ class SettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     var size = MediaQuery.of(context).size;
     var userprovider = Provider.of<Users?>(context);
-    return Container(
-      color: Colors.white,
-      width: size.width,
-      height: size.height,
-      padding: EdgeInsets.only(
-        left: size.width * 0.05,
-        top: size.height * 0.05,
-        right: size.width * 0.05,
-      ),
-      child: Column(
-        children: [
-          MainText(text: 'Settings', size: size),
-          UserDataTile(userprovider: userprovider, size: size),
-          UpdateDataTile.name(userprovider: userprovider,size:size),
-          UpdateDataTile.caption(userprovider: userprovider,size:size),
-          UpdateDataTile.showisonline(userprovider: userprovider,size:size),
-        ],
+    return SingleChildScrollView(
+      child: Container(
+        color: Colors.white,
+        width: size.width,
+        height: size.height,
+        padding: EdgeInsets.only(
+          left: size.width * 0.05,
+          top: size.height * 0.05,
+          right: size.width * 0.05,
+        ),
+        child: Column(
+          children: [
+            MainText(text: 'Settings', size: size),
+            UserDataTile(userprovider: userprovider, size: size),
+            SizedBox(height: size.height * 0.01),
+            UpdateDataTile.name(userprovider: userprovider, size: size),
+            SizedBox(height: size.height * 0.05),
+            UpdateDataTile.caption(userprovider: userprovider, size: size),
+            SizedBox(height: size.height * 0.05),
+            UpdateDataTile.showisonline(userprovider: userprovider, size: size),
+          ],
+        ),
       ),
     );
   }
