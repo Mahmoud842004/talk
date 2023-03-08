@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:talk/models/users.dart';
-import 'package:talk/screens/homescreen/maintext.dart';
+import 'package:talk/services/adaptive%20and%20responsive/maintext.dart';
 import 'package:talk/screens/homescreen/settingspage/updatedatatile.dart';
 import 'package:talk/screens/homescreen/settingspage/userdatatile.dart';
 

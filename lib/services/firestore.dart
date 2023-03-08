@@ -1,3 +1,4 @@
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/cupertino.dart';
@@ -80,7 +81,7 @@ class Firestore {
     }
   }
 
-   Future updatecaption(
+  Future updatecaption(
       {required BuildContext context,
       required String caption,
       required String userid}) async {
@@ -99,7 +100,7 @@ class Firestore {
     }
   }
 
-   Future updateshowisonline(
+  Future updateshowisonline(
       {required BuildContext context,
       required bool showisonline,
       required String userid}) async {
@@ -110,6 +111,22 @@ class Firestore {
           merge: true,
         ),
       );
+    } catch (e) {
+      showerror(
+        errormessage: e.toString(),
+        context: context,
+      );
+    }
+  }
+
+  Future getusers(BuildContext context) async {
+    try {
+      List<Users> userslist = [];
+      QuerySnapshot documents = await users.get();
+      for (var element in documents.docs) {
+        userslist.add(Users.fromMap(map: element.data(), id: element.id));
+      }
+      return userslist;
     } catch (e) {
       showerror(
         errormessage: e.toString(),
