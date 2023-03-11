@@ -13,6 +13,8 @@ class Camera {
   }) async {
     var file = await ImagePicker().pickImage(
       source: imagesource,
+      maxHeight: 480,
+      maxWidth: 640,
       imageQuality: 50,
     );
     if (file != null) {

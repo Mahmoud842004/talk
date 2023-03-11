@@ -4,8 +4,6 @@ class Chat {
  final String useridlastmessage;
  final bool islastvideo;
  final bool islastphoto;
- final bool isuserinchat;
- final int unseenedmessages;
 
  const Chat({
     required this.userchatid,
@@ -13,7 +11,5 @@ class Chat {
     required this.useridlastmessage,
     required this.islastphoto,
     required this.islastvideo,
-    required this.isuserinchat,
-    required this.unseenedmessages,
   });
 }

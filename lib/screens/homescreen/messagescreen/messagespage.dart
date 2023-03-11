@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-import 'package:talk/screens/messagescreen/searchbar.dart';
+import 'package:talk/screens/homescreen/messagescreen/searchbar.dart';
 import 'package:talk/services/adaptive%20and%20responsive/maintext.dart';
 
 class MessagesPage extends StatelessWidget {

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:talk/screens/mainscreen.dart';
 import 'package:talk/services/auth.dart';
+import 'package:talk/services/providers.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -38,6 +39,9 @@ class MyApp extends StatelessWidget {
           value: AppAuth().userstream,
           initialData: null,
         ),
+        ChangeNotifierProvider<HideNavigationBar>.value(
+          value: HideNavigationBar(),
+        )
       ],
       child: Platform.isAndroid == true
           ? const MaterialApp(

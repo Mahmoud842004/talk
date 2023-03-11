@@ -2,10 +2,12 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:provider/provider.dart';
 import 'package:talk/screens/homescreen/callspage.dart';
 import 'package:talk/screens/homescreen/settingspage/settingspage.dart';
-import 'package:talk/screens/messagescreen/messagespage.dart';
+import 'package:talk/screens/homescreen/messagescreen/messagespage.dart';
 import 'package:talk/services/adaptive and responsive/adaptivescafold.dart';
+import 'package:talk/services/providers.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key}) : super(key: key);
@@ -55,11 +57,13 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    HideNavigationBar hideprovider = Provider.of<HideNavigationBar>(context);
     return AdaptiveScafold(
       child: SafeArea(
         child: PersistentTabView(
           context,
           controller: _controller,
+          hideNavigationBar: hideprovider.hide,
           screens: _buildScreens(),
           items: _navBarsItems(),
           confineInSafeArea: true,
