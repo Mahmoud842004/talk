@@ -5,7 +5,7 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:provider/provider.dart';
 import 'package:talk/screens/homescreen/callspage.dart';
 import 'package:talk/screens/homescreen/settingspage/settingspage.dart';
-import 'package:talk/screens/homescreen/messagescreen/messagespage.dart';
+import 'package:talk/screens/homescreen/messagespage/messagespage.dart';
 import 'package:talk/services/adaptive and responsive/adaptivescafold.dart';
 import 'package:talk/services/providers.dart';
 

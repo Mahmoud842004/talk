@@ -1,9 +1,11 @@
 import 'dart:io';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'package:talk/models/users.dart';
-import 'package:talk/screens/homescreen/chatpage.dart';
+import 'package:talk/screens/homescreen/chatpage/chatpage.dart';
 
 class SearchWidget extends StatelessWidget {
   const SearchWidget({
@@ -17,6 +19,7 @@ class SearchWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    User? currentuser = Provider.of<User?>(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -26,12 +29,18 @@ class SearchWidget extends StatelessWidget {
               Platform.isAndroid
                   ? MaterialPageRoute(
                       builder: (context) {
-                        return const ChatPage();
+                        return ChatPage(
+                          chatuserid: element.id,
+                          currentuserid: currentuser!.uid,
+                        );
                       },
                     )
                   : CupertinoPageRoute(
                       builder: (context) {
-                        return const ChatPage();
+                        return ChatPage(
+                          chatuserid: element.id,
+                          currentuserid: currentuser!.uid,
+                        );
                       },
                     ),
             );
