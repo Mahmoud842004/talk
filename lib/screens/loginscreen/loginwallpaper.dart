@@ -5,11 +5,14 @@ class LoginWallpaper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var size  = MediaQuery.of(context).size;
     return Opacity(
-      opacity: 0.1,
+      opacity: 1,
       child: Image.asset(
-        'assets/loginwallpaper.jpg',
-        fit: BoxFit.cover,
+        'assets/login backimage.png',
+        fit: BoxFit.fill,
+        width: size.width,
+        height: size.height,
       ),
     );
   }

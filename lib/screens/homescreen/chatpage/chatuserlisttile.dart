@@ -1,9 +1,10 @@
 import 'dart:io';
-import 'package:card_loading/card_loading.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'package:talk/screens/homescreen/chatpage/loadingchatlisttile.dart';
+import 'package:talk/services/adaptive%20and%20responsive/error.dart';
 import 'package:talk/services/firestore.dart';
 import 'package:talk/services/providers.dart';
 
@@ -18,29 +19,10 @@ class ChatUserListTile extends StatelessWidget {
     return StreamBuilder(
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return ListTile(
-            leading: IconButton(
-              onPressed: () {
-                Provider.of<HideNavigationBar>(context, listen: false)
-                    .change(true);
-                Navigator.pop(context);
-              },
-              icon: Icon(
-                Icons.adaptive.arrow_back,
-                color: Colors.green,
-              ),
-            ),
-            title: Builder(
-              builder: (context) {
-                var size = MediaQuery.of(context).size;
-                return CardLoading(
-                  height: size.height * 0.01,
-                  animationDuration: const Duration(seconds: 1),
-                  width: size.width * 0.8,
-                );
-              },
-            ),
-          );
+          return const LoadingChatListTile();
+        } else if (snapshot.hasError) {
+          showerror(errormessage: snapshot.error.toString(), context: context);
+          return const LoadingChatListTile();
         } else {
           return ListTile(
             contentPadding: EdgeInsets.zero,
@@ -97,3 +79,5 @@ class ChatUserListTile extends StatelessWidget {
     );
   }
 }
+
+

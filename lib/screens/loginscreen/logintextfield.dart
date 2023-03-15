@@ -21,7 +21,7 @@ class _LoginTextFieldState extends State<LoginTextField> {
     return Positioned(
       left: width * 0.1,
       right: width * 0.1,
-      bottom: height * 0.45,
+      bottom: height * 0.25,
       child: TextFormField(
         keyboardType: TextInputType.number,
         onTap: () {

@@ -10,14 +10,17 @@ import 'package:talk/services/adaptive and responsive/adaptivescafold.dart';
 import 'package:talk/services/providers.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({Key? key}) : super(key: key);
+  const HomeScreen({Key? key, required this.userid}) : super(key: key);
+  final String userid;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  // TODO: adding update isonline feature
   final _controller = PersistentTabController(initialIndex: 0);
+
 
   List<Widget> _buildScreens() {
     return [

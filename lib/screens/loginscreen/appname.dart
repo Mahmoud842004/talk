@@ -10,23 +10,23 @@ class AppName extends StatelessWidget {
     return Positioned(
       left: size.width * 0.1,
       right: size.width * 0.1,
-      top: size.height * 0.1,
-      child: Row(
+      top: size.height * 0.05,
+      child:Wrap(
         children: [
           Text(
-            'T',
-            style: GoogleFonts.merriweather(fontSize: 80, color: Colors.black),
+            'H',
+            style: GoogleFonts.merriweather(fontSize: 30, color: Colors.green),
           ),
           AnimatedTextKit(
             animatedTexts: [
               TyperAnimatedText(
-                'alk',
+                'ello, Guest !Welcome to Talk ',
                 speed: const Duration(
-                  milliseconds: 300,
+                  milliseconds: 100,
                 ),
                 textStyle: GoogleFonts.merriweather(
-                  fontSize: 80,
-                  color: Colors.green,
+                  fontSize: 30,
+                  color: Colors.black,
                 ),
               ),
             ],
