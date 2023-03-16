@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:talk/screens/homescreen/chatpage/chatuserlisttile.dart';
+import 'package:talk/screens/homescreen/chatpage/chatbar/chatuserlisttile.dart';
 import 'package:talk/services/adaptive%20and%20responsive/adaptivescafold.dart';
 
 class ChatPage extends StatelessWidget {

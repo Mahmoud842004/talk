@@ -24,10 +24,14 @@ class LoadingChatListTile extends StatelessWidget {
       title: Builder(
         builder: (context) {
           var size = MediaQuery.of(context).size;
-          return CardLoading(
-            height: size.height * 0.01,
-            animationDuration: const Duration(seconds: 1),
-            width: size.width * 0.8,
+          return Padding(
+            padding: EdgeInsets.only(top: size.height*0.01),
+            child: CardLoading(
+              borderRadius: BorderRadius.circular(30),
+              height: size.height * 0.06,
+              animationDuration: const Duration(seconds: 1),
+              width: size.width * 0.8,
+            ),
           );
         },
       ),
