@@ -17,7 +17,7 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends State<HomeScreen>{
   // TODO: adding update isonline feature
   final _controller = PersistentTabController(initialIndex: 0);
 
@@ -66,7 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: PersistentTabView(
           context,
           controller: _controller,
-          hideNavigationBar: hideprovider.hide,
+          hideNavigationBar: true,
           screens: _buildScreens(),
           items: _navBarsItems(),
           confineInSafeArea: true,
@@ -89,6 +89,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           navBarStyle:
               Platform.isAndroid ? NavBarStyle.style3 : NavBarStyle.style6,
+
         ),
       ),
     );

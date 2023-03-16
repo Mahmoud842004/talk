@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:talk/screens/homescreen/chatpage/chatbar/chatuserlisttile.dart';
+import 'package:talk/screens/homescreen/chatpage/chattextfieldrow.dart';
+import 'package:talk/screens/homescreen/chatpage/messageslistview.dart';
 import 'package:talk/services/adaptive%20and%20responsive/adaptivescafold.dart';
 
 class ChatPage extends StatelessWidget {
@@ -13,8 +15,11 @@ class ChatPage extends StatelessWidget {
       color: Colors.white,
       child: SafeArea(
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             ChatUserListTile(chatuserid: chatuserid),
+            const MessagesListView(),
+            const ChatTextFieldRow()
           ],
         ),
       ),

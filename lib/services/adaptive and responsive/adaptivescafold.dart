@@ -15,10 +15,13 @@ class AdaptiveScafold extends StatelessWidget {
       return Scaffold(
         body: child,
         backgroundColor: color,
+        resizeToAvoidBottomInset: true,
+
       );
     } else {
       return CupertinoPageScaffold(
         backgroundColor: color,
+        resizeToAvoidBottomInset: true,
         child: child,
       );
     }
