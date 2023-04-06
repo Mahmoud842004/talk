@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:talk/services/providers.dart';
 
 class LeadingArrow extends StatelessWidget {
   const LeadingArrow({
@@ -11,7 +9,6 @@ class LeadingArrow extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       onPressed: () {
-        Provider.of<HideNavigationBar>(context, listen: false).change(false);
         Navigator.pop(context);
       },
       icon: Icon(

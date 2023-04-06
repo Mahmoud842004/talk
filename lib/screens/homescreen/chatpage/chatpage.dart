@@ -4,22 +4,46 @@ import 'package:talk/screens/homescreen/chatpage/chattextfieldrow.dart';
 import 'package:talk/screens/homescreen/chatpage/messageslistview.dart';
 import 'package:talk/services/adaptive%20and%20responsive/adaptivescafold.dart';
 
-class ChatPage extends StatelessWidget {
+class ChatPage extends StatefulWidget {
   const ChatPage(
       {super.key, required this.currentuserid, required this.chatuserid});
   final String currentuserid;
   final String chatuserid;
+
+  @override
+  State<ChatPage> createState() => _ChatPageState();
+}
+
+class _ChatPageState extends State<ChatPage> {
+  late FocusNode focusnode;
+
+  late TextEditingController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    focusnode = FocusNode();
+    controller = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    focusnode.dispose();
+    controller.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return AdaptiveScafold(
       color: Colors.white,
       child: SafeArea(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisSize: MainAxisSize.max,
           children: [
-            ChatUserListTile(chatuserid: chatuserid),
-            const MessagesListView(),
-            const ChatTextFieldRow()
+            ChatUserListTile(chatuserid: widget.chatuserid),
+            MessagesListView(focusnode: focusnode, controller: controller),
+            ChatTextFieldRow(focusnode: focusnode, controller: controller),
           ],
         ),
       ),

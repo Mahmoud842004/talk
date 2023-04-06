@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
 
 class MessagesListView extends StatelessWidget {
-  const MessagesListView({Key? key}) : super(key: key);
-
+  const MessagesListView(
+      {Key? key, required this.focusnode, required this.controller})
+      : super(key: key);
+  final FocusNode focusnode;
+  final TextEditingController controller;
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage('assets/loginwallpaper.jpg'),
-            fit: BoxFit.fill,
+      child: Material(
+        color: Colors.white,
+        child: GestureDetector(
+          onTap: () {
+            focusnode.unfocus();
+          },
+          child: ListView(
           ),
         ),
       ),

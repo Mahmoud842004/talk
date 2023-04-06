@@ -9,7 +9,7 @@ import 'package:talk/services/providers.dart';
 
 class SearchBar extends StatelessWidget {
   const SearchBar({Key? key}) : super(key: key);
-
+  // TODO: update it to be loading search bar 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(

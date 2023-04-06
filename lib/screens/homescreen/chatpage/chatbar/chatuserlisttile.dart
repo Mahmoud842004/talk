@@ -44,21 +44,25 @@ class _ChatUserListTileState extends State<ChatUserListTile> {
     if (userdata == null) {
       return const LoadingChatListTile();
     } else {
-      return ListTile(
-        contentPadding: const EdgeInsets.only(top: 10),
-        title: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ChatCircularAvatar(data: userdata),
-            Builder(builder: (context) {
-              var size = MediaQuery.of(context).size;
-              return SizedBox(width: size.width * 0.05);
-            }),
-            ChatName(data: userdata),
-          ],
+      return Material(
+        elevation: 1,
+        color: Colors.white,
+        child: ListTile(
+          contentPadding: const EdgeInsets.only(top: 10),
+          title: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ChatCircularAvatar(data: userdata),
+              Builder(builder: (context) {
+                var size = MediaQuery.of(context).size;
+                return SizedBox(width: size.width * 0.05);
+              }),
+              ChatName(data: userdata),
+            ],
+          ),
+          leading: const LeadingArrow(),
+          trailing: const ChatActions(),
         ),
-        leading: const LeadingArrow(),
-        trailing: const ChatActions(),
       );
     }
   }

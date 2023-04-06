@@ -25,7 +25,7 @@ class SearchWidget extends StatelessWidget {
       children: [
         InkWell(
           onTap: () {
-            Navigator.of(context).pushReplacement(
+            Navigator.of(context).push(
               Platform.isAndroid
                   ? MaterialPageRoute(
                       builder: (context) {
