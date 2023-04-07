@@ -15,7 +15,6 @@ class UserDataTile extends StatelessWidget {
         userprovider == null || userprovider!.photourl == null ? false : true;
     bool usercondition = userprovider == null ? false : true;
     return ListTile(
-      contentPadding: EdgeInsets.zero,
       subtitle: Text(
         usercondition ? userprovider!.caption : '.....',
         style: GoogleFonts.merriweather(
@@ -28,6 +27,7 @@ class UserDataTile extends StatelessWidget {
             : 'Here you name is putted',
         style: GoogleFonts.merriweather(
           color: Colors.black,
+          fontSize: 18,
         ),
       ),
       leading: InkWell(
@@ -45,20 +45,17 @@ class UserDataTile extends StatelessWidget {
             );
           }
         },
-        child: CircleAvatar(
-          radius: 35,
-          backgroundColor: userconditionphoto ? null : Colors.grey[400],
-          backgroundImage: userconditionphoto
-              ? NetworkImage(
-                  userprovider!.photourl.toString(),
-                )
-              : null,
-          child: userconditionphoto
-              ? null
-              : const Icon(
-                  Icons.camera_alt,
-                  color: Colors.green,
-                ),
+        child: Container(
+          width: size.width * 0.18,
+          height: size.height * 0.08,
+          decoration: BoxDecoration(
+            image: userconditionphoto
+                ? DecorationImage(image: NetworkImage(userprovider!.photourl!),fit: BoxFit.fill)
+                : const DecorationImage(
+                    image: AssetImage('assets/user.png'),
+                  ),
+            borderRadius: BorderRadius.circular(20),
+          ),
         ),
       ),
     );

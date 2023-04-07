@@ -10,7 +10,9 @@ class HomeScreen extends StatelessWidget {
     return AdaptiveScafold(
       child: SafeArea(
         child: Column(
-          children: const [TheAppBar()],
+          children: const [
+            TheAppBar(),
+          ],
         ),
       ),
     );

@@ -6,7 +6,11 @@ import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:talk/screens/homescreen/callspage/callspage.dart';
 import 'package:talk/screens/homescreen/searchbutton.dart';
+import 'package:talk/screens/homescreen/settingspage/settingspage.dart';
+
+import '../../services/adaptive and responsive/navigate.dart';
 
 class TheAppBar extends StatefulWidget {
   const TheAppBar({Key? key}) : super(key: key);
@@ -17,6 +21,7 @@ class TheAppBar extends StatefulWidget {
 
 class _TheAppBarState extends State<TheAppBar> {
   bool showmenu = false;
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -52,14 +57,26 @@ class _TheAppBarState extends State<TheAppBar> {
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     IconButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        navigate(
+                          context: context,
+                          screen: const CallPage(),
+                        );
+                      },
                       icon: Icon(
                         Platform.isAndroid ? Icons.call : CupertinoIcons.phone,
                         color: Colors.white,
                       ),
                     ),
                     IconButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        if (showmenu) {
+                          navigate(
+                            context: context,
+                            screen: const SettingsPage(),
+                          );
+                        }
+                      },
                       icon: Icon(
                         Platform.isAndroid
                             ? Icons.person
