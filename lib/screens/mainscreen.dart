@@ -18,7 +18,7 @@ class MainScreen extends StatelessWidget {
       return StreamProvider<Users?>.value(
         value: Firestore(streamuserid: user.uid).userdata,
         initialData: null,
-        child:  HomeScreen(userid: user.uid),
+        child:  const HomeScreen(),
       );
     }
   }

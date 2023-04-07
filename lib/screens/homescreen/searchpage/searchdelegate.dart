@@ -1,8 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:talk/screens/homescreen/messagespage/searchwidget.dart';
-import 'package:talk/services/providers.dart';
+import 'package:talk/screens/homescreen/searchpage/searchwidget.dart';
+
 import '../../../models/users.dart';
 
 class CustomSearchdelegate extends SearchDelegate {
@@ -15,7 +15,6 @@ class CustomSearchdelegate extends SearchDelegate {
       color: Colors.green,
       icon: Icon(Icons.adaptive.arrow_back),
       onPressed: () {
-        Provider.of<HideNavigationBar>(context,listen: false).change(false);
         close(context, null);
       },
     );

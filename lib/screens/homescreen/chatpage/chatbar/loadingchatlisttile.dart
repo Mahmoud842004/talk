@@ -1,7 +1,6 @@
 import 'package:card_loading/card_loading.dart';
 import'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:talk/services/providers.dart';
+
 
 class LoadingChatListTile extends StatelessWidget {
   const LoadingChatListTile({
@@ -13,7 +12,6 @@ class LoadingChatListTile extends StatelessWidget {
     return ListTile(
       leading: IconButton(
         onPressed: () {
-          Provider.of<HideNavigationBar>(context, listen: false).change(false);
           Navigator.pop(context);
         },
         icon: Icon(
