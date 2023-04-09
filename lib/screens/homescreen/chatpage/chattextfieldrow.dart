@@ -1,13 +1,45 @@
 import 'dart:io';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:talk/models/message.dart';
+import 'package:talk/services/firestore.dart';
+import 'package:random_string/random_string.dart';
 
 class ChatTextFieldRow extends StatelessWidget {
   const ChatTextFieldRow(
-      {Key? key, required this.focusnode, required this.controller})
+      {Key? key,
+      required this.focusnode,
+      required this.controller,
+      required this.currentuserid,
+      required this.chatuserid})
       : super(key: key);
   final FocusNode focusnode;
   final TextEditingController controller;
+  final String currentuserid;
+  final String chatuserid;
+
+  Future _sendmessage(BuildContext context) async {
+    focusnode.unfocus();
+    String id = randomString(15);
+    await Firestore().sendmessage(
+      message: Message(
+        id: id,
+        text: controller.text,
+        senderid: currentuserid,
+        fileurl: null,
+        isimage: false,
+        isvideo: false,
+        datetime: Timestamp.now(),
+      ),
+      currentuserid: currentuserid,
+      chatuserid: chatuserid,
+      context: context,
+    );
+    controller.clear();
+  }
+
   @override
   Widget build(BuildContext context) {
     var size = MediaQuery.of(context).size;
@@ -24,22 +56,22 @@ class ChatTextFieldRow extends StatelessWidget {
                 top: size.height * 0.01,
                 bottom: size.height * 0.02,
               ),
-              // TODO: make it make more beuty
               child: TextField(
                 focusNode: focusnode,
                 controller: controller,
-                onSubmitted: (vlaue) {
-                  focusnode.unfocus();
-                },
+                onSubmitted: (vlaue) async => await _sendmessage(context),
+                cursorColor: Colors.green,
                 decoration: InputDecoration(
+                  hintText: 'Type your message...',
                   fillColor: Colors.grey,
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(40),
-                    borderSide: const BorderSide(color: Colors.green, width: 2),
+                  focusColor: Colors.green,
+                  hintStyle: GoogleFonts.merriweather(color: Colors.black),
+                  focusedBorder: const UnderlineInputBorder(
+                    borderSide: BorderSide(
+                        color: Colors.green, style: BorderStyle.solid),
                   ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(40),
-                    borderSide: const BorderSide(color: Colors.green, width: 2),
+                  enabledBorder: const UnderlineInputBorder(
+                    borderSide: BorderSide(color: Colors.black),
                   ),
                 ),
               ),
@@ -64,7 +96,7 @@ class ChatTextFieldRow extends StatelessWidget {
             ),
           ),
           IconButton(
-            onPressed: () {},
+            onPressed: ()=>_sendmessage(context),
             icon: Icon(
               Platform.isAndroid
                   ? Icons.send

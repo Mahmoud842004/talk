@@ -8,6 +8,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AdaptiveScafold(
+      color: Colors.white,
       child: SafeArea(
         child: Column(
           children: const [

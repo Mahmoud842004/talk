@@ -1,11 +1,10 @@
-import 'dart:io';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:talk/models/users.dart';
 import 'package:talk/screens/homescreen/chatpage/chatpage.dart';
+import 'package:talk/services/adaptive%20and%20responsive/navigate.dart';
 
 class SearchWidget extends StatelessWidget {
   const SearchWidget({
@@ -25,24 +24,12 @@ class SearchWidget extends StatelessWidget {
       children: [
         InkWell(
           onTap: () {
-            Navigator.of(context).push(
-              Platform.isAndroid
-                  ? MaterialPageRoute(
-                      builder: (context) {
-                        return ChatPage(
-                          chatuserid: element.id,
-                          currentuserid: currentuser!.uid,
-                        );
-                      },
-                    )
-                  : CupertinoPageRoute(
-                      builder: (context) {
-                        return ChatPage(
-                          chatuserid: element.id,
-                          currentuserid: currentuser!.uid,
-                        );
-                      },
-                    ),
+            navigate(
+              context: context,
+              screen: ChatPage(
+                chatuserid: element.id,
+                currentuserid: currentuser!.uid,
+              ),
             );
           },
           child: Padding(
@@ -57,7 +44,7 @@ class SearchWidget extends StatelessWidget {
           ),
         ),
         Divider(
-          color: Colors.grey,
+          color: Colors.green,
           thickness: 1,
           endIndent: size.width * 0.03,
           indent: size.width * 0.03,

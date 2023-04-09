@@ -1,7 +1,7 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:talk/models/message.dart';
 import 'package:talk/models/users.dart';
 
 import 'adaptive and responsive/error.dart';
@@ -9,7 +9,8 @@ import 'adaptive and responsive/error.dart';
 class Firestore {
   CollectionReference users = FirebaseFirestore.instance.collection('users');
   String? streamuserid;
-  Firestore({this.streamuserid});
+  String? streamuserid2;
+  Firestore({this.streamuserid, this.streamuserid2});
 
   Future adduser({
     required String phonenumber,
@@ -119,7 +120,6 @@ class Firestore {
     }
   }
 
-
   Future getusers(BuildContext context) async {
     try {
       List<Users> userslist = [];
@@ -133,6 +133,91 @@ class Firestore {
         errormessage: e.toString(),
         context: context,
       );
+    }
+  }
+
+  Stream<List<Message>> get chatmessagesstream {
+    return users
+        .doc(streamuserid)
+        .collection('chats')
+        .doc(streamuserid2)
+        .collection('messages')
+        .snapshots()
+        .map(
+      (event) {
+        List<Message> messageslist = [];
+        for (var element in event.docs) {
+          messageslist
+              .add(Message.fromMap(map: element.data(), id: element.id));
+        }
+        return messageslist;
+      },
+    );
+  }
+
+  Future sendmessage({
+    required Message message,
+    required String currentuserid,
+    required String chatuserid,
+    required BuildContext context,
+  }) async {
+    try {
+      await users
+          .doc(currentuserid)
+          .collection('chats')
+          .doc(chatuserid)
+          .collection('messages')
+          .doc(message.id)
+          .set(
+        {
+          'text': message.text,
+          'senderid': message.senderid,
+          'datetime': message.datetime,
+          'isvideo': message.isvideo,
+          'isimage': message.isimage,
+          'fileurl': message.fileurl,
+        },
+        SetOptions(merge: true),
+      );
+      await users.doc(currentuserid).collection('chats').doc(chatuserid).set(
+        {
+          'lastmessage': message.text,
+          'islastvideo': message.isvideo,
+          'islastimage': message.isimage,
+          'useridlastmessage': currentuserid,
+          'datetime':message.datetime,
+        },
+        SetOptions(merge: true),
+      );
+      await users
+          .doc(chatuserid)
+          .collection('chats')
+          .doc(currentuserid)
+          .collection('messages')
+          .doc(message.id)
+          .set(
+        {
+          'text': message.text,
+          'senderid': message.senderid,
+          'datetime': message.datetime,
+          'isvideo': message.isvideo,
+          'isimage': message.isimage,
+          'fileurl': message.fileurl,
+        },
+        SetOptions(merge: true),
+      );
+      await users.doc(chatuserid).collection('chats').doc(currentuserid).set(
+        {
+          'lastmessage': message.text,
+          'islastvideo': message.isvideo,
+          'islastimage': message.isimage,
+          'useridlastmessage': currentuserid,
+          'datetime':message.datetime,
+        },
+        SetOptions(merge: true),
+      );
+    } catch (e) {
+      showerror(errormessage: e.toString(), context: context);
     }
   }
 }
