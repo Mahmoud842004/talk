@@ -50,7 +50,9 @@ class _SettingsPageState extends State<SettingsPage> {
             color: Colors.white,
             child: Padding(
               padding: EdgeInsets.only(
-                  top: size.height * 0.02, left: size.width * 0.01),
+                top: size.height * 0.02,
+                left: size.width * 0.01,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

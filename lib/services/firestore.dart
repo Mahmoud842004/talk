@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:talk/models/chat.dart';
 import 'package:talk/models/message.dart';
 import 'package:talk/models/users.dart';
 
@@ -19,8 +20,6 @@ class Firestore {
     await users.doc(id).set(
       {
         'phonenumber': phonenumber,
-        'name': 'Here your name is putted',
-        'caption': 'Hello,I love talking',
         'showisonline': true,
         'isonline': true,
       },
@@ -219,5 +218,15 @@ class Firestore {
     } catch (e) {
       showerror(errormessage: e.toString(), context: context);
     }
+  }
+
+  Stream<List<Chat>> get chatsstream{
+   return users.doc(streamuserid).collection('chats').snapshots().map((event){
+    List<Chat> chatslist = [];
+    for (var chat in event.docs) {
+      chatslist.add(Chat.fromMap(map: chat.data(), id: chat.id),);
+    }
+    return chatslist;
+   });
   }
 }

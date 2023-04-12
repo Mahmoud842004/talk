@@ -13,16 +13,18 @@ class UserDataTile extends StatelessWidget {
   Widget build(BuildContext context) {
     bool userconditionphoto =
         userprovider == null || userprovider!.photourl == null ? false : true;
-    bool usercondition = userprovider == null ? false : true;
+    bool namecondition = userprovider == null||userprovider!.name.isEmpty? false : true;
+    bool captioncondition = userprovider == null||userprovider!.caption.isEmpty? false : true;
+    bool usercondition = userprovider==null?false:true;
     return ListTile(
       subtitle: Text(
-        usercondition ? userprovider!.caption : '.....',
+        captioncondition ? userprovider!.caption : '.....',
         style: GoogleFonts.merriweather(
           color: Colors.grey,
         ),
       ),
       title: Text(
-        usercondition
+        namecondition
             ? userprovider!.name.toString()
             : 'Here you name is putted',
         style: GoogleFonts.merriweather(

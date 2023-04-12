@@ -2,12 +2,12 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 class Message {
   final String id;
-  final String text;
+  final String? text;
   final String senderid;
-  final String? fileurl;
   final bool isimage;
   final bool isvideo;
   final Timestamp datetime;
+  String? fileurl;
 
   factory Message.fromMap({required map, required String id}) {
     return Message(
@@ -24,9 +24,9 @@ class Message {
     required this.id,
     required this.text,
     required this.senderid,
-    required this.fileurl,
     required this.isimage,
     required this.isvideo,
     required this.datetime,
+    this.fileurl,
   });
 }

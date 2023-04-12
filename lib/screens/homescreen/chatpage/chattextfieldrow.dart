@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:talk/models/message.dart';
+import 'package:talk/services/camera.dart';
 import 'package:talk/services/firestore.dart';
 import 'package:random_string/random_string.dart';
 
@@ -21,23 +22,46 @@ class ChatTextFieldRow extends StatelessWidget {
   final String chatuserid;
 
   Future _sendmessage(BuildContext context) async {
-    focusnode.unfocus();
+    if (controller.text.trim().isNotEmpty) {
+      focusnode.unfocus();
+      String id = randomString(15);
+      await Firestore().sendmessage(
+        message: Message(
+          id: id,
+          text: controller.text,
+          senderid: currentuserid,
+          fileurl: null,
+          isimage: false,
+          isvideo: false,
+          datetime: Timestamp.now(),
+        ),
+        currentuserid: currentuserid,
+        chatuserid: chatuserid,
+        context: context,
+      );
+    }
+    controller.clear();
+  }
+
+  Future sendfile({
+    required BuildContext context,
+    required bool isimage,
+    required bool isvideo,
+  }) async {
     String id = randomString(15);
-    await Firestore().sendmessage(
-      message: Message(
-        id: id,
-        text: controller.text,
-        senderid: currentuserid,
-        fileurl: null,
-        isimage: false,
-        isvideo: false,
-        datetime: Timestamp.now(),
-      ),
+    await Camera().putchatfile(
+      context: context,
       currentuserid: currentuserid,
       chatuserid: chatuserid,
-      context: context,
+      message: Message(
+        id: id,
+        text: null,
+        senderid: currentuserid,
+        isimage: isimage,
+        isvideo: isvideo,
+        datetime: Timestamp.now(),
+      ),
     );
-    controller.clear();
   }
 
   @override
@@ -78,7 +102,13 @@ class ChatTextFieldRow extends StatelessWidget {
             ),
           ),
           IconButton(
-            onPressed: () {},
+            onPressed: () async {
+              await sendfile(
+                context: context,
+                isimage: true,
+                isvideo: false,
+              );
+            },
             icon: Icon(
               Platform.isAndroid ? Icons.photo : CupertinoIcons.photo,
               size: size.width * 0.06,
@@ -86,7 +116,13 @@ class ChatTextFieldRow extends StatelessWidget {
             ),
           ),
           IconButton(
-            onPressed: () {},
+            onPressed: () async {
+              await sendfile(
+                context: context,
+                isimage: false,
+                isvideo: true,
+              );
+            },
             icon: Icon(
               Platform.isAndroid
                   ? Icons.video_camera_front_outlined
@@ -96,7 +132,7 @@ class ChatTextFieldRow extends StatelessWidget {
             ),
           ),
           IconButton(
-            onPressed: ()=>_sendmessage(context),
+            onPressed: () => _sendmessage(context),
             icon: Icon(
               Platform.isAndroid
                   ? Icons.send

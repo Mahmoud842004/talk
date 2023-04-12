@@ -1,3 +1,4 @@
+
 import 'package:country_codes/country_codes.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -23,6 +24,7 @@ class _LoginTextFieldState extends State<LoginTextField> {
       right: width * 0.1,
       bottom: height * 0.25,
       child: TextFormField(
+        cursorColor: Colors.green,
         keyboardType: TextInputType.number,
         onTap: () {
           setState(() {

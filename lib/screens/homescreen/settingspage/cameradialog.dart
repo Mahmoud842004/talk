@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:talk/models/users.dart';
+import 'package:talk/services/adaptive%20and%20responsive/showimage.dart';
 import 'package:talk/services/camera.dart';
 
 class CameraDialog extends StatelessWidget {
@@ -15,28 +16,6 @@ class CameraDialog extends StatelessWidget {
   final Size size;
   final bool userconditionphoto;
   final Users userprovider;
-
-  void showimage(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          content: Container(
-            height: size.height * 0.3,
-            width: size.width * 0.3,
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: NetworkImage(
-                  userprovider.photourl.toString(),
-                ),
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +31,11 @@ class CameraDialog extends StatelessWidget {
           children: [
             userconditionphoto
                 ? IconButton(
-                    onPressed: (() => showimage(context)),
+                    onPressed: (() => showimage(
+                          context: context,
+                          imageurl: userprovider.photourl.toString(),
+                          size: size,
+                        )),
                     icon: Platform.isAndroid
                         ? const Icon(
                             Icons.image,
@@ -68,7 +51,7 @@ class CameraDialog extends StatelessWidget {
                 : const SizedBox.shrink(),
             IconButton(
               onPressed: () async {
-                await Camera().putimage(
+                await Camera().putuserimage(
                   userprovider: userprovider,
                   imagesource: ImageSource.camera,
                   context: context,
@@ -88,7 +71,7 @@ class CameraDialog extends StatelessWidget {
             ),
             IconButton(
               onPressed: () async {
-                await Camera().putimage(
+                await Camera().putuserimage(
                     userprovider: userprovider,
                     imagesource: ImageSource.gallery,
                     context: context);

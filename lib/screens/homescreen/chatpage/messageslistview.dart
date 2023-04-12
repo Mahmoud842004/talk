@@ -1,8 +1,8 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:talk/models/message.dart';
+import 'package:talk/screens/homescreen/chatpage/chatmessage.dart';
 import 'package:talk/services/firestore.dart';
 
 class MessagesListView extends StatefulWidget {
@@ -31,9 +31,15 @@ class _MessagesListViewState extends State<MessagesListView> {
       streamuserid: widget.currentuserid,
       streamuserid2: widget.chatuserid,
     ).chatmessagesstream.listen((event) {
+      event.sort(
+        (a, b) {
+          return a.datetime.toDate().compareTo(b.datetime.toDate());
+        },
+      );
+      List<Message> reversedlist = List.from(event.reversed);
       setState(
         () {
-          messageslist = event;
+          messageslist = reversedlist;
         },
       );
     });
@@ -63,17 +69,15 @@ class _MessagesListViewState extends State<MessagesListView> {
               : messageslist!.isEmpty
                   ? null
                   : ListView.builder(
-                    reverse: true,
+                      reverse: true,
                       itemBuilder: (context, index) {
-                        return Text(
-                          messageslist![index].text,
-                          style: const TextStyle(
-                            color: Colors.black,
-                            fontSize: 30,
-                          ),
+                        return ChatMessage(
+                          message: messageslist![index],
+                          currentuserid: widget.currentuserid,
+                          chatuserid: widget.chatuserid,
                         );
                       },
-                      itemCount:messageslist!.length ,
+                      itemCount: messageslist!.length,
                     ),
         ),
       ),
