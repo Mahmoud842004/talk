@@ -35,14 +35,16 @@ class _ChatPageState extends State<ChatPage> {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: adding voice call and video call
     return AdaptiveScafold(
       color: Colors.white,
       child: SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.max,
           children: [
-            ChatUserListTile(chatuserid: widget.chatuserid),
+            ChatUserListTile(
+              chatuserid: widget.chatuserid,
+              currentuserid: widget.currentuserid,
+            ),
             MessagesListView(
               focusnode: focusnode,
               controller: controller,

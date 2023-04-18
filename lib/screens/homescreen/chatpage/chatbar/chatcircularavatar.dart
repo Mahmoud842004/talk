@@ -17,7 +17,7 @@ class ChatCircularAvatar extends StatelessWidget {
       onTap: () {
         showimage(
           context: context,
-          imageurl: data!.photourl.toString(),
+          imageurl: data!.photourl,
           size: size,
         );
       },

@@ -11,6 +11,10 @@ class MainScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // TODO:adding voice call and video call 
+    // TODO:adding calls page 
+    // TODO:testing app all type of testing and try it on iphone 
+    // TODO:talking pictures of the app to put it in my portfolio
     var user = Provider.of<User?>(context);
     if (user == null) {
       return LoginScreen();

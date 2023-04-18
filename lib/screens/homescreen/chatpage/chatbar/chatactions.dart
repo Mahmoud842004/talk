@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -7,8 +6,11 @@ import 'package:google_fonts/google_fonts.dart';
 class ChatActions extends StatelessWidget {
   const ChatActions({
     Key? key,
+    required this.chatuserid,
+    required this.currentuserid,
   }) : super(key: key);
-
+  final String chatuserid;
+  final String currentuserid;
   @override
   Widget build(BuildContext context) {
     var size = MediaQuery.of(context).size;
@@ -38,18 +40,6 @@ class ChatActions extends StatelessWidget {
               ),
               title: Text(
                 'Vidio call',
-                style: GoogleFonts.merriweather(color: Colors.white),
-              ),
-            ),
-          ),
-          PopupMenuItem(
-            child: ListTile(
-              leading: Icon(
-                Platform.isAndroid ? Icons.delete : CupertinoIcons.delete,
-                color: Colors.white,
-              ),
-              title: Text(
-                'Delete chat history',
                 style: GoogleFonts.merriweather(color: Colors.white),
               ),
             ),

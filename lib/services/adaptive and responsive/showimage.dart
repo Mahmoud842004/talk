@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 void showimage({
   required BuildContext context,
-  required String imageurl,
+  required String? imageurl,
   required Size size,
 }) {
   showDialog(
@@ -19,7 +19,10 @@ void showimage({
           height: size.height * 0.3,
           width: size.width * 0.3,
           decoration: BoxDecoration(
-            image: DecorationImage(
+            image: imageurl==null?const DecorationImage(
+              image: AssetImage('assets/user.png'),
+              fit: BoxFit.fill,
+            ):DecorationImage(
               image: NetworkImage(imageurl),
               fit: BoxFit.fill,
             ),

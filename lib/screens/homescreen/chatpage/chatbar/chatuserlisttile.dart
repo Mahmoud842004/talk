@@ -9,10 +9,12 @@ import 'package:talk/screens/homescreen/chatpage/chatbar/loadingchatlisttile.dar
 import 'package:talk/services/firestore.dart';
 
 class ChatUserListTile extends StatefulWidget {
-  const ChatUserListTile({Key? key, required this.chatuserid})
+  const ChatUserListTile(
+      {Key? key, required this.chatuserid, required this.currentuserid})
       : super(key: key);
 
   final String chatuserid;
+  final String currentuserid;
 
   @override
   State<ChatUserListTile> createState() => _ChatUserListTileState();
@@ -60,7 +62,10 @@ class _ChatUserListTileState extends State<ChatUserListTile> {
             ],
           ),
           leading: const LeadingArrow(),
-          trailing: const ChatActions(),
+          trailing: ChatActions(
+            currentuserid: widget.currentuserid,
+            chatuserid: widget.chatuserid,
+          ),
         ),
       );
     }

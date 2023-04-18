@@ -119,7 +119,7 @@ class Firestore {
     }
   }
 
-    Future updateisonline(
+  Future updateisonline(
       {required BuildContext context,
       required bool isonline,
       required String userid}) async {
@@ -203,7 +203,7 @@ class Firestore {
           'islastvideo': message.isvideo,
           'islastimage': message.isimage,
           'useridlastmessage': currentuserid,
-          'datetime':message.datetime,
+          'datetime': message.datetime,
         },
         SetOptions(merge: true),
       );
@@ -230,7 +230,7 @@ class Firestore {
           'islastvideo': message.isvideo,
           'islastimage': message.isimage,
           'useridlastmessage': currentuserid,
-          'datetime':message.datetime,
+          'datetime': message.datetime,
         },
         SetOptions(merge: true),
       );
@@ -239,13 +239,16 @@ class Firestore {
     }
   }
 
-  Stream<List<Chat>> get chatsstream{
-   return users.doc(streamuserid).collection('chats').snapshots().map((event){
-    List<Chat> chatslist = [];
-    for (var chat in event.docs) {
-      chatslist.add(Chat.fromMap(map: chat.data(), id: chat.id),);
-    }
-    return chatslist;
-   });
+  Stream<List<Chat>> get chatsstream {
+    return users.doc(streamuserid).collection('chats').snapshots().map((event) {
+      List<Chat> chatslist = [];
+      for (var chat in event.docs) {
+        chatslist.add(
+          Chat.fromMap(map: chat.data(), id: chat.id),
+        );
+      }
+      return chatslist;
+    });
   }
+
 }

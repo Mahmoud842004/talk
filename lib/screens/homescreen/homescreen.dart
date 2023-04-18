@@ -51,7 +51,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     String userid = Provider.of<User>(context).uid;
-    // TODO: make the user online and offline when open or leave the app
     return AdaptiveScafold(
       color: Colors.white,
       child: SafeArea(

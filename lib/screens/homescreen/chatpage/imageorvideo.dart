@@ -94,53 +94,58 @@ class _VideoWidgetState extends State<VideoWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.only(
-        bottomLeft: const Radius.circular(30),
-        bottomRight: const Radius.circular(30),
-        topLeft: widget.thisuser
-            ? const Radius.circular(30)
-            : const Radius.circular(0),
-        topRight: widget.thisuser
-            ? const Radius.circular(0)
-            : const Radius.circular(30),
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: widget.size.width * 0.05,
+        vertical: widget.size.height * 0.01,
       ),
-      child: _controller.value.isInitialized
-          ? GestureDetector(
-              onTap: () {
-                if (_controller.value.isPlaying) {
-                  _controller.pause();
-                } else {
-                  _controller.play();
-                }
-              },
-              child: Stack(
-                children: [
-                  SizedBox(
-                    width: widget.size.width * 0.4,
-                    height: widget.size.height * 0.2,
-                    child: VideoPlayer(_controller),
-                  ),
-                  _controller.value.isPlaying
-                      ? const SizedBox.shrink()
-                      : Center(
-                          child: Icon(
-                            Platform.isAndroid
-                                ? Icons.play_arrow
-                                : CupertinoIcons.play,
-                          ),
-                        ),
-                ],
+      child: ClipRRect(
+        borderRadius: BorderRadius.only(
+          bottomLeft: const Radius.circular(30),
+          bottomRight: const Radius.circular(30),
+          topLeft: widget.thisuser
+              ? const Radius.circular(30)
+              : const Radius.circular(0),
+          topRight: widget.thisuser
+              ? const Radius.circular(0)
+              : const Radius.circular(30),
+        ),
+        child: _controller.value.isInitialized
+            ? GestureDetector(
+                onTap: () {
+                  if (_controller.value.isPlaying) {
+                    _controller.pause();
+                  } else {
+                    _controller.play();
+                  }
+                },
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    SizedBox(
+                      width: widget.size.width * 0.4,
+                      height: widget.size.height * 0.2,
+                      child: VideoPlayer(_controller),
+                    ),
+                    Icon(
+                      Platform.isAndroid
+                          ? Icons.play_arrow
+                          : CupertinoIcons.play,
+                      color: Colors.grey[700],
+                      size: 50,
+                    ),
+                  ],
+                ),
+              )
+            : SizedBox(
+                width: widget.size.width * 0.4,
+                height: widget.size.height * 0.2,
+                child: Center(
+                  child: LoadingAnimationWidget.threeRotatingDots(
+                      color: Colors.green, size: 20),
+                ),
               ),
-            )
-          : SizedBox(
-              width: widget.size.width * 0.4,
-              height: widget.size.height * 0.2,
-              child: Center(
-                child: LoadingAnimationWidget.threeRotatingDots(
-                    color: Colors.green, size: 20),
-              ),
-            ),
+      ),
     );
   }
 }

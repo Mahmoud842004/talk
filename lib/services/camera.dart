@@ -46,10 +46,10 @@ class Camera {
   }) async {
     XFile? file;
     if (message.isvideo) {
-      // TODO:fix video size error
       file = await ImagePicker().pickVideo(
-          source: ImageSource.gallery,
-          maxDuration: const Duration(seconds: 10));
+        source: ImageSource.gallery,
+        maxDuration: const Duration(seconds: 3),
+      );
     } else {
       file = await ImagePicker().pickImage(
         source: ImageSource.gallery,
