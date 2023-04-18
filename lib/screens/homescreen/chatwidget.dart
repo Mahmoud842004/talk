@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -17,17 +16,18 @@ class ChatWidget extends StatefulWidget {
   final String userid;
   final Size size;
   @override
+  // ignore: library_private_types_in_public_api
   _ChatWidgetState createState() => _ChatWidgetState();
 }
 
 class _ChatWidgetState extends State<ChatWidget> {
-  late StreamSubscription _sub;
+  late StreamSubscription sub;
   Users? chatuser;
 
   @override
   void initState() {
     super.initState();
-    _sub = Firestore(streamuserid: widget.chat.userchatid).userdata.listen(
+    sub = Firestore(streamuserid: widget.chat.userchatid).userdata.listen(
       (event) {
         setState(() {
           chatuser = event;
@@ -140,7 +140,7 @@ class _ChatWidgetState extends State<ChatWidget> {
                 ),
                 leading: Container(
                   width: widget.size.width * 0.18,
-                  height: widget.size.height * 0.08,
+                  height: widget.size.height * 0.1,
                   decoration: BoxDecoration(
                     image: chatuser!.photourl != null
                         ? DecorationImage(

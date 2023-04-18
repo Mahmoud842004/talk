@@ -16,7 +16,7 @@ class ChatName extends StatelessWidget {
     return Column(
       children: [
         Text(
-          data!.name,
+          data!.name==null?'user name':data!.name!,
           style: GoogleFonts.merriweather(
             color: Colors.black,
           ),

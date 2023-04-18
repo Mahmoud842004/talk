@@ -35,7 +35,7 @@ class SearchWidget extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.all(size.width * 0.03),
             child: Text(
-              element.name,
+              element.name == null ? 'user name' : element.name!,
               style: GoogleFonts.merriweather(
                 color: Colors.black,
                 fontSize: 15,

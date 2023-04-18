@@ -72,6 +72,7 @@ class Camera {
           .child(message.id)
           .getDownloadURL();
       message.fileurl = photourl;
+      // ignore: use_build_context_synchronously
       await Firestore().sendmessage(
         message: message,
         currentuserid: currentuserid,

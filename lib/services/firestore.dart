@@ -119,6 +119,25 @@ class Firestore {
     }
   }
 
+    Future updateisonline(
+      {required BuildContext context,
+      required bool isonline,
+      required String userid}) async {
+    try {
+      await users.doc(userid).set(
+        {'isonline': isonline},
+        SetOptions(
+          merge: true,
+        ),
+      );
+    } catch (e) {
+      showerror(
+        errormessage: e.toString(),
+        context: context,
+      );
+    }
+  }
+
   Future getusers(BuildContext context) async {
     try {
       List<Users> userslist = [];

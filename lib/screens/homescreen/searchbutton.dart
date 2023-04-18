@@ -21,9 +21,16 @@ class _SearchButtonState extends State<SearchButton> {
   Widget build(BuildContext context) {
     return Container(
       child: searching
-          ? LoadingAnimationWidget.threeRotatingDots(
-              color: Colors.green,
-              size: 20,
+          ? InkWell(
+              onTap: () {
+                setState(() {
+                  searching == false;
+                });
+              },
+              child: LoadingAnimationWidget.threeRotatingDots(
+                color: Colors.green,
+                size: 20,
+              ),
             )
           : IconButton(
               onPressed: () async {
@@ -34,15 +41,17 @@ class _SearchButtonState extends State<SearchButton> {
                   },
                 );
                 userslist = await Firestore().getusers(context);
-                setState(() {
-                  searching = false;
-                });
+
                 if (userslist.isNotEmpty) {
+                  // ignore: use_build_context_synchronously
                   showSearch(
                     context: context,
                     delegate: CustomSearchdelegate(userslist: userslist),
                   );
                 }
+                setState(() {
+                  searching = false;
+                });
               },
               icon: Icon(
                 Platform.isAndroid ? Icons.search : CupertinoIcons.add,

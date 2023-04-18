@@ -1,11 +1,11 @@
 class Users {
   final String id;
   final String phonenumber;
-  final String caption;
-  final String name;
   final bool isonline;
   final bool showisonline;
   final String? photourl;
+  final String? caption;
+  final String? name;
 
   factory Users.fromMap({required map, required String id}) {
     return Users(

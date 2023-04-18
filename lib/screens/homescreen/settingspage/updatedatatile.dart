@@ -69,6 +69,24 @@ class _UpdateDataTileState extends State<UpdateDataTile> {
     }
   }
 
+  String titletext() {
+    if (widget.updatetype == Updatetype.name) {
+      if (widget.userprovider!.name == null) {
+        return 'your name';
+      } else {
+        return widget.userprovider!.name!;
+      }
+    } else if (widget.updatetype == Updatetype.caption) {
+      if (widget.userprovider!.caption == null) {
+        return 'your caption';
+      } else {
+        return widget.userprovider!.caption!;
+      }
+    } else {
+      return 'show isonline';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     bool isandriod = Platform.isAndroid ? true : false;
@@ -87,11 +105,7 @@ class _UpdateDataTileState extends State<UpdateDataTile> {
         minVerticalPadding: 0,
         title: widget.updatetype == Updatetype.showisonline
             ? Text(
-                widget.updatetype == Updatetype.name
-                    ? widget.userprovider!.name
-                    : widget.updatetype == Updatetype.caption
-                        ? widget.userprovider!.caption
-                        : 'Show isonline',
+                titletext(),
                 style: GoogleFonts.merriweather(
                   color: Colors.black,
                 ),

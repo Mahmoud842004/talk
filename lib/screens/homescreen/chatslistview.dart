@@ -11,24 +11,25 @@ class ChatsListView extends StatefulWidget {
   final String userid;
 
   @override
+  // ignore: library_private_types_in_public_api
   _ChatsListViewState createState() => _ChatsListViewState();
 }
 
 class _ChatsListViewState extends State<ChatsListView> {
-  late StreamSubscription _sub;
+  late StreamSubscription sub;
 
   List<Chat>? chatslist;
   @override
   void initState() {
     super.initState();
-    _sub = Firestore(streamuserid: widget.userid).chatsstream.listen((event) {
+    sub = Firestore(streamuserid: widget.userid).chatsstream.listen((event) {
       event.sort(
         (a, b) {
           return a.datetime.toDate().compareTo(b.datetime.toDate());
         },
       );
       setState(() {
-        chatslist = event;
+        chatslist = List.from(event.reversed);
       });
     });
   }

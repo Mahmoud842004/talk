@@ -11,7 +11,6 @@ import 'package:talk/services/auth.dart';
 
 void main() async {
 
-  // TODO: adding launch icon and splash screen
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   await CountryCodes.init();

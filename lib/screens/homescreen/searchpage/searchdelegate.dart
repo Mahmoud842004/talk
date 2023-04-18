@@ -26,7 +26,7 @@ class CustomSearchdelegate extends SearchDelegate {
     Size size = MediaQuery.of(context).size;
     List<Widget> widgetslist = [];
     for (Users element in userslist) {
-      if (element.name.toLowerCase().contains(query.toLowerCase()) &&
+      if (element.name!=null&&element.name!.toLowerCase().contains(query.toLowerCase()) &&
           element.id != userprovider!.uid) {
         widgetslist.add(
           SearchWidget(size: size, element: element),
@@ -47,7 +47,7 @@ class CustomSearchdelegate extends SearchDelegate {
     Size size = MediaQuery.of(context).size;
     List<Widget> widgetslist = [];
     for (Users element in userslist) {
-      if (element.name.toLowerCase().contains(query.toLowerCase()) &&
+      if (element.name!=null&&element.name!.toLowerCase().contains(query.toLowerCase()) &&
           element.id != userprovider!.uid) {
         widgetslist.add(
           SearchWidget(size: size, element: element),

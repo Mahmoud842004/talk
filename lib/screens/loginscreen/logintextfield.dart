@@ -1,5 +1,4 @@
 
-import 'package:country_codes/country_codes.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -12,7 +11,6 @@ class LoginTextField extends StatefulWidget {
 }
 
 class _LoginTextFieldState extends State<LoginTextField> {
-  final code = CountryCodes.detailsForLocale().dialCode;
   bool focused = false;
 
   @override
@@ -45,7 +43,7 @@ class _LoginTextFieldState extends State<LoginTextField> {
             child: Row(
               children: [
                 Text(
-                  code.toString(),
+                  '+20',
                   style: TextStyle(
                       fontSize: 20,
                       color: focused ? Colors.green : Colors.black),

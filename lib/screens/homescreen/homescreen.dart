@@ -4,9 +4,49 @@ import 'package:provider/provider.dart';
 import 'package:talk/screens/homescreen/chatslistview.dart';
 import 'package:talk/screens/homescreen/theappbar.dart';
 import 'package:talk/services/adaptive%20and%20responsive/adaptivescafold.dart';
+import 'package:talk/services/firestore.dart';
 
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({Key? key}) : super(key: key);
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({Key? key, required this.user}) : super(key: key);
+  final User user;
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    Firestore().updateisonline(
+      context: context,
+      isonline: true,
+      userid: widget.user.uid,
+    );
+    WidgetsBinding.instance.addObserver(this);
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      Firestore().updateisonline(
+        context: context,
+        isonline: true,
+        userid: widget.user.uid,
+      );
+    } else {
+      Firestore().updateisonline(
+        context: context,
+        isonline: false,
+        userid: widget.user.uid,
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +56,7 @@ class HomeScreen extends StatelessWidget {
       color: Colors.white,
       child: SafeArea(
         child: Column(
-          children:  [
+          children: [
             const TheAppBar(),
             ChatsListView(userid: userid),
           ],

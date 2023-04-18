@@ -1,4 +1,3 @@
-import 'package:country_codes/country_codes.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:rounded_loading_button/rounded_loading_button.dart';
@@ -7,7 +6,6 @@ import 'package:talk/services/auth.dart';
 class LoginButton extends StatelessWidget {
   LoginButton({super.key, required this.controller});
   final TextEditingController controller;
-  final code = CountryCodes.detailsForLocale().dialCode;
 
   final RoundedLoadingButtonController _controller =
       RoundedLoadingButtonController();
