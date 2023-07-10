@@ -7,13 +7,13 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:talk/screens/mainscreen.dart';
 import 'package:talk/services/auth.dart';
-
+import 'package:talk/services/messaging.dart';
 
 void main() async {
-
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   await CountryCodes.init();
+  Messaging().init();
   ErrorWidget.builder = (details) {
     return Material(
       child: Container(
@@ -40,7 +40,6 @@ class MyApp extends StatelessWidget {
           value: AppAuth().userstream,
           initialData: null,
         ),
-
       ],
       child: Platform.isAndroid == true
           ? const MaterialApp(

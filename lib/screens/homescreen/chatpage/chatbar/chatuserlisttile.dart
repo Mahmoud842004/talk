@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:talk/models/users.dart';
-import 'package:talk/screens/homescreen/chatpage/chatbar/chatactions.dart';
 import 'package:talk/screens/homescreen/chatpage/chatbar/chatcircularavatar.dart';
 import 'package:talk/screens/homescreen/chatpage/chatbar/chatname.dart';
 import 'package:talk/screens/homescreen/chatpage/chatbar/leadingarrow.dart';
@@ -62,10 +61,6 @@ class _ChatUserListTileState extends State<ChatUserListTile> {
             ],
           ),
           leading: const LeadingArrow(),
-          trailing: ChatActions(
-            currentuserid: widget.currentuserid,
-            chatuserid: widget.chatuserid,
-          ),
         ),
       );
     }
