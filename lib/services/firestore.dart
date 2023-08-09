@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:talk/models/chat.dart';
 import 'package:talk/models/message.dart';
 import 'package:talk/models/users.dart';
+import 'package:talk/services/messaging.dart';
 
 import 'adaptive and responsive/error.dart';
 
@@ -17,11 +18,13 @@ class Firestore {
     required String phonenumber,
     required String id,
   }) async {
+    String token = await Messaging().gettoken();
     await users.doc(id).set(
       {
         'phonenumber': phonenumber,
         'showisonline': true,
         'isonline': true,
+        'token':token,
       },
       SetOptions(merge: true),
     );

@@ -3,6 +3,7 @@ class Users {
   final String phonenumber;
   final bool isonline;
   final bool showisonline;
+  final String token;
   final String? photourl;
   final String? caption;
   final String? name;
@@ -12,6 +13,7 @@ class Users {
         id: id,
         name: map!['name'],
         photourl: map['photourl'],
+        token: map['token'],
         caption: map['caption'],
         phonenumber: map['phonenumber'],
         isonline: map['isonline'],
@@ -21,6 +23,7 @@ class Users {
   Users({
     required this.id,
     required this.name,
+    required this.token,
     required this.photourl,
     required this.caption,
     required this.phonenumber,

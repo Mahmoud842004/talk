@@ -38,7 +38,7 @@ class MyApp extends StatelessWidget {
       providers: [
         StreamProvider<User?>.value(
           value: AppAuth().userstream,
-          initialData: null,
+          initialData: null, 
         ),
       ],
       child: Platform.isAndroid == true

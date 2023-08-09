@@ -9,12 +9,7 @@ class Messaging {
   }
 
   Future<void> init() async {
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {});
-
-    FirebaseMessaging.onBackgroundMessage(backgroundMessageHandler);
-
-    // Request permission for handling foreground messages
-    NotificationSettings settings = await _firebaseMessaging.requestPermission(
+   await _firebaseMessaging.requestPermission(
       alert: true,
       announcement: false,
       badge: true,
@@ -25,7 +20,6 @@ class Messaging {
     );
   }
 
-  Future<void> backgroundMessageHandler(RemoteMessage message) async {
-    // Handle background message
-  }
+  
+
 }
