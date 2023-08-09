@@ -3,7 +3,7 @@ class Users {
   final String phonenumber;
   final bool isonline;
   final bool showisonline;
-  final String token;
+  final String? token;
   final String? photourl;
   final String? caption;
   final String? name;

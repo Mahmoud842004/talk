@@ -1,11 +1,11 @@
 import 'dart:async';
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:talk/models/users.dart';
 import 'package:talk/screens/homescreen/settingspage/Settingsappbar.dart';
+import 'package:talk/screens/homescreen/settingspage/logoutbottom.dart';
 import 'package:talk/services/adaptive%20and%20responsive/adaptivescafold.dart';
 import 'package:talk/screens/homescreen/settingspage/updatedatatile.dart';
 import 'package:talk/screens/homescreen/settingspage/userdatatile.dart';
@@ -92,10 +92,16 @@ class _SettingsPageState extends State<SettingsPage> {
                         UpdateDataTile.name(userprovider: userdata, size: size),
                         SizedBox(height: size.height * 0.05),
                         UpdateDataTile.caption(
-                            userprovider: userdata, size: size),
+                          userprovider: userdata,
+                          size: size,
+                        ),
                         SizedBox(height: size.height * 0.05),
                         UpdateDataTile.showisonline(
-                            userprovider: userdata, size: size),
+                          userprovider: userdata,
+                          size: size,
+                        ),
+                        SizedBox(height: size.height * 0.05),
+                        const Logoutbuttom(),
                       ],
                     ),
                   )
@@ -107,4 +113,5 @@ class _SettingsPageState extends State<SettingsPage> {
       ),
     );
   }
+
 }

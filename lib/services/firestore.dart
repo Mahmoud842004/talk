@@ -14,17 +14,22 @@ class Firestore {
   String? streamuserid2;
   Firestore({this.streamuserid, this.streamuserid2});
 
+  Future<Users> getuser(String userid) async {
+    var userdoc = await users.doc(userid).get();
+    return Users.fromMap(map: userdoc.data(), id: userid);
+  }
+
   Future adduser({
     required String phonenumber,
     required String id,
   }) async {
-    String token = await Messaging().gettoken();
+    String? token = await Messaging().gettoken();
     await users.doc(id).set(
       {
         'phonenumber': phonenumber,
         'showisonline': true,
         'isonline': true,
-        'token':token,
+        'token': token,
       },
       SetOptions(merge: true),
     );
@@ -237,6 +242,8 @@ class Firestore {
         },
         SetOptions(merge: true),
       );
+
+      await Messaging().sendnotification(chatuserid: chatuserid, message: message); 
     } catch (e) {
       showerror(errormessage: e.toString(), context: context);
     }
@@ -253,5 +260,4 @@ class Firestore {
       return chatslist;
     });
   }
-
 }

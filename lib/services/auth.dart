@@ -49,4 +49,5 @@ class AppAuth {
       showerror(errormessage: e.toString(), context: context);
     }
   }
+
 }
