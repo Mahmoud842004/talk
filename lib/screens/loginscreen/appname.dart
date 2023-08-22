@@ -8,31 +8,22 @@ class AppName extends StatelessWidget {
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
     return Positioned(
-      left: size.width * 0.1,
-      right: size.width * 0.1,
-      top: size.height * 0.05,
-      child:Wrap(
-        children: [
-          Text(
-            'H',
-            style: GoogleFonts.merriweather(fontSize: 30, color: Colors.green),
-          ),
-          AnimatedTextKit(
-            animatedTexts: [
-              TyperAnimatedText(
-                'ello, Guest !Welcome to Talk ',
-                speed: const Duration(
-                  milliseconds: 100,
-                ),
-                textStyle: GoogleFonts.merriweather(
-                  fontSize: 30,
-                  color: Colors.black,
-                ),
+        left: size.width * 0.1,
+        right: size.width * 0.1,
+        top: size.height * 0.05,
+        child: AnimatedTextKit(
+          animatedTexts: [
+            TyperAnimatedText(
+              'Hello, Guest !Welcome to Talk ',
+              speed: const Duration(
+                milliseconds: 100,
               ),
-            ],
-          )
-        ],
-      ),
-    );
+              textStyle: GoogleFonts.merriweather(
+                fontSize: size.width * 0.03,
+                color: Colors.green,
+              ),
+            ),
+          ],
+        ),);
   }
 }

@@ -11,7 +11,6 @@ class MainScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // TODO:adding splash screen
     // TODO:testing app by unit testing and try it on iphone 
     // TODO:talking pictures of the app to put it in my portfolio
     var user = Provider.of<User?>(context);
